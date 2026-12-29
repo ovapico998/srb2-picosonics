@@ -453,41 +453,46 @@ local function A_BombSonicTrapShot(actor, var1, var2, shoot)
 	return missile
 end
 
+local useexperimental = 1
+
 local function A_BombSonicMakeItRain(actor, var1, var2, targetmatch)
-	//A_Boss5MakeItRain(actor, var1, var2)
-	local offset = (48 + var2)<<16
-	
-	actor.flags2 = $|MF2_STRONGBOX
-	
-	local var3 = offset + 90
-	
-	// local bomb = 
-	A_BombSonicTrapShot(actor, var1, var3)
-	if bomb and bomb.valid
-	and targetmatch
-		bomb.target = actor.target
-	end
-	
-	for i = 0, 7, 1 do
-		actor.angle = $ + ANGLE_45
+	if useexperimental == 1
+		local offset = (48 + var2)<<16
 		
-		local var4 = offset + (i & 1) and 80 or 85
-		/*
-		if i & 1
-			var4 = offset + 85
-		end
-		*/
+		actor.flags2 = $|MF2_STRONGBOX
 		
-		local bomb2 = A_BombSonicTrapShot(actor, var1, var4)
+		local var3 = offset + 90
 		
-		if bomb2 and bomb2.valid
+		local bomb = 
+		A_BombSonicTrapShot(actor, var1, var3)
+		if bomb and bomb.valid
 		and targetmatch
-			bomb2.target = actor.target
+			bomb.target = actor.target
 		end
 		
+		for i = 0, 7, 1 do
+			actor.angle = $ + ANGLE_45
+			
+			local var4 = offset + (i & 1) and 80 or 85
+			/*
+			if i & 1
+				var4 = offset + 85
+			end
+			*/
+			
+			local bomb2 = A_BombSonicTrapShot(actor, var1, var4)
+			
+			if bomb2 and bomb2.valid
+			and targetmatch
+				bomb2.target = actor.target
+			end
+			
+		end
+		
+		actor.extravalue2 = 0
+	else
+		A_Boss5MakeItRain(actor, var1, var2)
 	end
-	
-	actor.extravalue2 = 0
 end
 
 local function MolotovFire(actor, var1, var2)
@@ -504,8 +509,10 @@ local function MolotovFire(actor, var1, var2)
 	
 	local disablefire = (gametyperules & GTR_RINGSLINGER or imheist or mpdisable)
 	
-	if not (disablefire or ps_matchnerfs.value)
-	and not (actor.imabomb)
+	local forcefire = 0
+	
+	if not (disablefire or (ps_matchnerfs.value and gametyperules & GTR_RINGSLINGER) or actor.imabomb)
+	or forcefire
 		A_BombSonicMakeItRain(actor, var1, var2, false)
 		if PS.legacysupport
 			S_StartSound(actor, sfx_20fbrs)
@@ -514,6 +521,7 @@ local function MolotovFire(actor, var1, var2)
 		end
 	end
 	if actor.imabomb
+	and not forcefire
 		local bombtype = MT_FBOMB
 		if not (disablefire and ps_matchnerfs.value)
 			bombtype = MT_BOMBSONICMOLOTOV // switch bombs to normal ones if we have fire
