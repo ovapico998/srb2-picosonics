@@ -1,0 +1,533 @@
+FreeSlot
+S_BIGSON_START1
+S_BIGSON_START2
+S_BIGSON_START3
+S_BIGSON_START4
+S_BIGSON_START4A
+S_BIGSON_START5
+S_BIGSON_START6
+S_BIGSON_START7
+S_BIGSON_START8
+S_BIGSON_START9
+S_BIGSON_START10
+S_BIGSON_START11
+S_BIGSON_WALK1
+S_BIGSON_WALK2
+S_BIGSON_WALK3
+S_BIGSON_WALK4
+S_BIGSON_WALK5
+S_BIGSON_WALK6
+S_BIGSON_WALK7
+S_BIGSON_WALK8
+S_BIGSON_WALKPANIC1
+S_BIGSON_WALKPANIC2
+S_BIGSON_WALKPANIC3
+S_BIGSON_WALKPANIC4
+S_BIGSON_WALKPANIC5
+S_BIGSON_WALKPANIC6
+S_BIGSON_WALKPANIC7
+S_BIGSON_WALKPANIC8
+S_BIGSON_PREPARE
+S_BIGSON_FIRE1
+S_BIGSON_FIRE2
+S_BIGSON_ASSIGN
+S_BIGSON_GONE1
+S_BIGSON_GONE1A
+S_BIGSON_GONE2
+S_BIGSON_GONE3
+S_BIGSON_GONER
+S_BIGSON_HURT1
+S_BIGSON_HURT3
+S_BIGSON_HURT4
+# S_BIGSON_HURTGOOF
+S_BIGSON_CHOICE1
+S_BIGSON_CHOICE2
+S_BIGSON_CHOICE3
+S_BIGSON_CHOICE4
+S_BIGSON_ATTACKCHOOSE
+S_BIGSON_PREPAREBOMB
+S_BIGSON_FIREBOMBDELAY1
+S_BIGSON_FIREBOMBDELAY2
+S_BIGSON_FIREBOMBDELAYCHOOSE
+S_BIGSON_FIREBOMB
+S_BIGSON_PREPARERED
+S_BIGSON_FIREREDDELAY
+S_BIGSON_FIRERED1
+S_BIGSON_FIREREDAGAIN
+S_BIGSON_FIRERED2
+S_BIGSON_FIRERED3
+SPR_BSST
+SPR_BROL
+SPR_BSWK
+SPR_BPAI
+SPR_BDED
+SPR_BTRS
+
+# BIG SONIC STATES
+# CHOICES...
+
+State S_BIGSON_ATTACKCHOOSE
+SpriteName = BSST
+SpriteFrame = A
+Duration = 1
+Action = A_RandomStateRange
+Var1 = S_BIGSON_CHOICE1
+Var2 = S_BIGSON_CHOICE3
+
+State S_BIGSON_CHOICE1
+SpriteName = BSST
+SpriteFrame = A
+Duration = 1
+Next = S_BIGSON_PREPARE
+Action = none
+
+State S_BIGSON_CHOICE2
+SpriteName = BSST
+SpriteFrame = A
+Duration = 1
+Next = S_BIGSON_PREPAREBOMB
+Action = none
+
+State S_BIGSON_CHOICE3
+SpriteName = BSST
+SpriteFrame = A
+Duration = 1
+Next = S_BIGSON_PREPARERED
+Action = none
+
+State S_BIGSON_START1
+SpriteName = BSWK
+SpriteFrame = A
+Duration = 1
+Next = S_BIGSON_START1
+Action = A_Look
+Var1 = 1
+Var2 = 1
+
+State S_BIGSON_START2
+SpriteName = BSWK
+SpriteFrame = A
+Duration = 0
+Next = S_BIGSON_START3
+Action = A_SetObjectFlags
+Var1 = MF_NOCLIPTHING|MF_BOUNCE
+Var2 = 2
+
+State S_BIGSON_START3
+SpriteName = BSWK
+SpriteFrame = A
+Duration = 0
+Next = S_BIGSON_START4
+Action = A_SetObjectFlags
+Var1 = MF_SHOOTABLE
+Var2 = 1
+
+State S_BIGSON_START4
+SpriteName = BSWK
+SpriteFrame = A
+Duration = 0
+Next = S_BIGSON_START4A
+Action = A_ChangeColorAbsolute
+Var1 = 0
+Var2 = SKINCOLOR_BLUE
+
+State S_BIGSON_START4A
+SpriteName = BSWK
+SpriteFrame = A
+Duration = 0
+Next = S_BIGSON_START5
+Action = A_SetScale
+Var1 = FRACUNIT*2
+
+State S_BIGSON_START5
+SpriteName = BSWK
+SpriteFrame = A
+Duration = 1
+Next = S_BIGSON_START6
+Action = A_Thrust
+Var1 = 4
+Var2 = 1
+
+State S_BIGSON_START6
+SpriteName = BROL
+SpriteFrame = A
+Duration = 4
+Next = S_BIGSON_START7
+Action = A_Boss5CheckOnGround
+Var1 = S_BIGSON_START10
+
+State S_BIGSON_START7
+SpriteName = BROL
+SpriteFrame = B
+Duration = 4
+Next = S_BIGSON_START8
+Action = A_Boss5CheckOnGround
+Var1 = S_BIGSON_START10
+
+State S_BIGSON_START8
+SpriteName = BROL
+SpriteFrame = C
+Duration = 4
+Next = S_BIGSON_START9
+Action = A_Boss5CheckOnGround
+Var1 = S_BIGSON_START10
+
+State S_BIGSON_START9
+SpriteName = BROL
+SpriteFrame = D
+Duration = 4
+Next = S_BIGSON_START6
+Action = A_Boss5CheckOnGround
+Var1 = S_BIGSON_START10
+
+State S_BIGSON_START10
+SpriteName = BSWK
+SpriteFrame = A
+Duration = 0
+Next = S_BIGSON_START11
+Action = A_SetObjectFlags
+Var1 = MF_NOCLIPTHING|MF_BOUNCE
+Var2 = 1
+
+State S_BIGSON_START11
+SpriteName = BSST
+SpriteFrame = A
+Duration = 0
+Next = S_BIGSON_WALK1
+Action = A_SetObjectFlags
+Var1 = MF_SHOOTABLE
+Var2 = 2
+
+State S_BIGSON_WALK1
+SpriteName = BSWK
+SpriteFrame = A
+Duration = 2
+Next = S_BIGSON_WALK2
+Action = A_Chase
+
+State S_BIGSON_WALK2
+SpriteName = BSWK
+SpriteFrame = B
+Duration = 2
+Next = S_BIGSON_WALK3
+Action = A_Chase
+
+State S_BIGSON_WALK3
+SpriteName = BSWK
+SpriteFrame = C
+Duration = 2
+Next = S_BIGSON_WALK4
+Action = A_Chase
+
+State S_BIGSON_WALK4
+SpriteName = BSWK
+SpriteFrame = D
+Duration = 2
+Next = S_BIGSON_WALK5
+Action = A_Chase
+
+State S_BIGSON_WALK5
+SpriteName = BSWK
+SpriteFrame = E
+Duration = 2
+Next = S_BIGSON_WALK6
+Action = A_Chase
+
+State S_BIGSON_WALK6
+SpriteName = BSWK
+SpriteFrame = F
+Duration = 2
+Next = S_BIGSON_WALK7
+Action = A_Chase
+
+State S_BIGSON_WALK7
+SpriteName = BSWK
+SpriteFrame = G
+Duration = 2
+Next = S_BIGSON_WALK8
+Action = A_Chase
+
+State S_BIGSON_WALK8
+SpriteName = BSWK
+SpriteFrame = H
+Duration = 2
+Next = S_BIGSON_WALK1
+Action = A_Chase
+
+State S_BIGSON_PREPARE
+SpriteName = BSST
+SpriteFrame = A
+Duration = 35
+Next = S_BIGSON_FIRE1
+Action = A_FaceTarget
+
+State S_BIGSON_FIRE1
+SpriteName = BSST
+SpriteFrame = A
+Duration = 25
+Next = S_BIGSON_FIRE2
+# Action = Pico_BigSonicAutomaticFire
+Action = None
+Var1 = MT_THROWNAUTOMATIC
+
+State S_BIGSON_FIRE2
+SpriteName = BSST
+SpriteFrame = A
+Duration = 48
+Next = S_BIGSON_ASSIGN
+# Action = Pico_StopFire
+Action = None
+
+State S_BIGSON_ASSIGN
+SpriteName = BSST
+SpriteFrame = A
+Duration = 0
+Next = S_BIGSON_WALK1
+Action = A_SetObjectFlags2
+Var1 = MF2_JUSTATTACKED
+Var2 = 2
+
+State S_BIGSON_HURT1
+SpriteName = BPAI
+SpriteFrame = A
+Duration = 0
+Next = S_BIGSON_HURT3
+Action = A_DoNPCPain
+Var1 = FRACUNIT
+Var2 = 0
+
+State S_BIGSON_HURT3
+SpriteName = BPAI
+SpriteFrame = A
+Duration = 1
+Next = S_BIGSON_HURT3
+Action = A_Boss5CheckOnGround
+Var1 = S_BIGSON_HURT4
+Var2 = 0
+
+State S_BIGSON_HURT4
+SpriteName = BSST
+SpriteFrame = A
+Duration = 1
+Next = S_BIGSON_START1
+Action = A_FaceTarget
+
+State S_BIGSON_HURTGOOF
+SpriteName = BPAI
+SpriteFrame = A
+Duration = 210
+Next = S_NULL
+Action = None
+Var1 = 0
+Var2 = 0
+
+State S_BIGSON_GONE1A
+SpriteName = BDED
+SpriteFrame = A
+Duration = 0
+Action = A_Scream
+Next = S_BIGSON_GONE1
+
+State S_BIGSON_GONE1
+SpriteName = BDED
+SpriteFrame = A
+Duration = 1
+Action = A_Fall
+Next = S_BIGSON_GONE2
+
+State S_BIGSON_GONE2
+SpriteName = BDED
+SpriteFrame = A
+Duration = 10
+Next = S_BIGSON_GONE3
+Action = A_ZThrust
+Var1 = 9
+Var2 = 0+0<<1
+
+State S_BIGSON_GONE3
+SpriteName = BDED
+SpriteFrame = A
+Duration = 1
+Next = S_BIGSON_GONER
+Action = A_ZThrust
+Var1 = -1
+Var2 = 0+0<<1
+
+State S_BIGSON_GONER
+SpriteName = BDED
+SpriteFrame = A
+Duration = 0
+Next = S_NULL
+Action = A_Repeat
+Var1 = 28
+Var2 = S_BIGSON_GONE3
+
+# BOMB RING
+
+State S_BIGSON_PREPAREBOMB
+SpriteName = BSST
+SpriteFrame = A
+Duration = 35
+Next = S_BIGSON_FIREBOMB
+Action = A_FaceTarget
+
+State S_BIGSON_FIREBOMB
+SpriteName = BSST
+SpriteFrame = A
+Duration = 1
+Action = A_FireShot
+Var1 = MT_THROWNEXPLOSION
+Next = S_BIGSON_FIREBOMBDELAYCHOOSE
+
+State S_BIGSON_FIREBOMBDELAYCHOOSE
+SpriteName = BSST
+SpriteFrame = A
+Duration = 0
+Action = A_RandomState
+Var1 = S_BIGSON_FIREBOMBDELAY1
+Var2 = S_BIGSON_FIREBOMBDELAY2
+
+State S_BIGSON_FIREBOMBDELAY1
+SpriteName = BSST
+SpriteFrame = A
+Duration = 12
+Action = none
+Next = S_BIGSON_WALK2
+
+State S_BIGSON_FIREBOMBDELAY2
+SpriteName = BSST
+SpriteFrame = A
+Duration = 24
+Action = none
+Next = S_BIGSON_WALK6
+
+# red rong
+
+State S_BIGSON_PREPARERED
+SpriteName = BSST
+SpriteFrame = A
+Duration = 35
+Next = S_BIGSON_FIRERED1
+Action = A_FaceTarget
+
+State S_BIGSON_FIRERED1
+SpriteName = BSST
+SpriteFrame = A
+Duration = 6
+Next = S_BIGSON_FIREREDAGAIN
+Action = A_FireShot
+Var1 = MT_REDRING
+
+State S_BIGSON_FIREREDAGAIN
+SpriteName = BSST
+SpriteFrame = A
+Duration = 1
+Action = A_RandomState
+Var1 = S_BIGSON_FIREREDDELAY
+Var2 = S_BIGSON_WALK1
+
+State S_BIGSON_FIREREDDELAY
+SpriteName = BSST
+SpriteFrame = A
+Duration = 25
+Action = A_FaceTarget
+Next = S_BIGSON_FIRERED2
+
+State S_BIGSON_FIRERED2
+SpriteName = BSST
+SpriteFrame = A
+Duration = 1
+Action = A_FireShot
+Next = S_BIGSON_FIRERED3
+Var1 = MT_REDRING
+
+State S_BIGSON_FIRERED3
+SpriteName = BSST
+SpriteFrame = A
+Duration = 0
+Action = A_Repeat
+Next = S_BIGSON_WALK2
+Var1 = 3
+Var2 = S_BIGSON_FIREREDDELAY
+
+State S_BIGSON_WALKPANIC1
+SpriteName = BSWK
+SpriteFrame = A
+Duration = 1
+Next = S_BIGSON_WALKPANIC2
+Action = A_Chase
+
+State S_BIGSON_WALKPANIC2
+SpriteName = BSWK
+SpriteFrame = B
+Duration = 1
+Next = S_BIGSON_WALKPANIC3
+Action = A_Chase
+
+State S_BIGSON_WALKPANIC3
+SpriteName = BSWK
+SpriteFrame = C
+Duration = 1
+Next = S_BIGSON_WALKPANIC4
+Action = A_Chase
+
+State S_BIGSON_WALKPANIC4
+SpriteName = BSWK
+SpriteFrame = D
+Duration = 1
+Next = S_BIGSON_WALKPANIC5
+Action = A_Chase
+
+State S_BIGSON_WALKPANIC5
+SpriteName = BSWK
+SpriteFrame = E
+Duration = 1
+Next = S_BIGSON_WALKPANIC6
+Action = A_Chase
+
+State S_BIGSON_WALKPANIC6
+SpriteName = BSWK
+SpriteFrame = F
+Duration = 1
+Next = S_BIGSON_WALKPANIC7
+Action = A_Chase
+
+State S_BIGSON_WALKPANIC7
+SpriteName = BSWK
+SpriteFrame = G
+Duration = 1
+Next = S_BIGSON_WALKPANIC8
+Action = A_Chase
+
+State S_BIGSON_WALKPANIC8
+SpriteName = BSWK
+SpriteFrame = H
+Duration = 1
+Next = S_BIGSON_WALKPANIC1
+Action = A_Chase
+
+Object MT_BIGSONIC
+MapThingNum = -1
+SpawnState = S_BIGSON_START1
+SpawnHealth = 14
+SeeState = S_BIGSON_START2
+SeeSound = sfx_None
+ReactionTime = 32
+AttackSound = sfx_None
+PainState = S_BIGSON_HURT1
+PainChance = 150
+PainSound = sfx_bshit
+MeleeState = S_BIGSON_ATTACKCHOOSE
+MissileState = S_BIGSON_ATTACKCHOOSE
+DeathState = S_BIGSON_GONE1A
+XDeathState = S_NULL
+DeathSound = sfx_s223
+Speed = 6
+Radius = 22*FRACUNIT
+Height = 60*FRACUNIT
+DispOffset = 0
+Mass = 100
+Damage = 5
+ActiveSound = sfx_None
+Flags = MF_BOSS|MF_SPECIAL|MF_SHOOTABLE
+RaiseState = S_NULL

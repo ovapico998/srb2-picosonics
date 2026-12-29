@@ -1,0 +1,21 @@
+name = picodssonic
+realname = DaStupidSonic
+hudname = D.S.S
+flags = SF_SUPER
+ability = CA_THOK
+startcolor = 96
+prefcolor = DaStupidColor
+supercolor = DaStupidSuper
+
+actionspd = 60
+normalspeed = 36
+thrustfactor = 5
+accelstart = 96
+acceleration = 40
+
+contspeed = 17
+contangle = 3
+
+revitem = MT_OLDTHOK
+spinitem = MT_OLDTHOK
+thokitem = MT_OLDTHOK

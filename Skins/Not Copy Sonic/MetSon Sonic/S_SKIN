@@ -1,0 +1,15 @@
+name = metsonsonic
+flags = SF_SUPER|SF_DASHMODE|SF_MULTIABILITY
+RealName = UnMetal_Sonic
+HudName = M.Son
+ability = CA_FLOAT
+ability2 = CA2_SPINDASH
+normalspeed = 36
+runspeed = 28
+actionspd = 60
+mindash = 15
+maxdash = 70
+prefcolor = Dimspine
+Supercolor = Rust
+jumpfactor = 1.035
+shieldscale = 1

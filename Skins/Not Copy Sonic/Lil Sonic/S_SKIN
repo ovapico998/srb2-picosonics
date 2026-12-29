@@ -1,0 +1,16 @@
+name = lilsonic
+flags = SF_SUPER
+realname = Lil_Sonic
+hudname = L.SON
+startcolor = 96
+prefcolor = Shortstack
+supercolor = Silver
+ability = CA_NONE
+ability2 = CA2_SPINDASH
+actionspd = 60
+normalspeed = 36
+thrustfactor = 5
+accelstart = 96
+acceleration = 40
+contspeed = 17
+contangle = 3

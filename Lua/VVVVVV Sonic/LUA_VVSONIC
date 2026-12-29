@@ -1,0 +1,103 @@
+--"lemons"
+// all freeslots moved to dedicated script
+/*
+freeslot("MT_LEMONVVV", "S_LEMONVVV", "S_SOUNDPLAYERLMNVVV", "SPR_PLSV", "sfx_plamav", "sfx_firxpv")
+*/
+
+mobjinfo[MT_LEMONVVV] = {
+	doomednum = -1,
+	spawnstate = S_LEMONVVV,
+	spawnhealth = 1000,
+	seesound = sfx_plamav,
+	reactiontime = 8,
+	deathstate = S_SOUNDPLAYERLMNVVV,
+	deathsound = sfx_firxpv,
+	xdeathstate = S_NULL,
+	speed = 60*FRACUNIT,
+	radius = 4*FRACUNIT,
+	height = 6*FRACUNIT,
+	mass = 0,
+	damage = 1,
+	flags = MF_NOBLOCKMAP|MF_NOGRAVITY|MF_MISSILE
+}
+
+states[S_LEMONVVV] = {SPR_PLSV, A, 1, nil, 0, 0, S_LEMONVVV}
+states[S_SOUNDPLAYERLMNVVV] = {SPR_NULL, 0, 35, nil, 0, 0, S_NULL}
+
+local maxtimer = 5
+
+//lua help from Monster Iestyn, Golden, Inferno, Tatsuru, Nightwolf, and Midiman
+addHook("PlayerThink", function(player)
+	if not (player and player.valid
+	and player.mo and player.mo.valid)
+		return
+	end
+	if player.vvvmatchnerfs
+	and ((FangsHeist and FangsHeist.isMode() and multiplayer) or gametyperules & GTR_RINGSLINGER)
+		return
+	end
+	if player.mo.skin == "vvvsonic" then
+		if player.shoottimer == nil
+			player.shoottimer = 0
+		end
+		
+		if not player.lastbuttons then player.lastbuttons = 0 end
+		if ((player.cmd.buttons & BT_ATTACK) and not (player.lastbuttons & BT_ATTACK))
+		or ((player.cmd.buttons & BT_FIRENORMAL) and not (player.lastbuttons & BT_FIRENORMAL)) then
+			if player.shoottimer <= 0
+				local ring = P_SpawnPlayerMissile(player.mo, MT_LEMONVVV)
+				player.shoottimer = maxtimer
+			end
+		end
+		if player.shoottimer > 0
+			player.shoottimer = $-1
+		end
+		player.lastbuttons = player.cmd.buttons
+	end
+end)
+
+addHook("JumpSpecial", function(player)
+	if player.mo.skin != "vvvsonic" return end
+
+	if P_IsObjectOnGround(player.mo)
+	and player.mo.skin == "vvvsonic"
+		if (player.vvvmatchnerfs
+		and ((FangsHeist and FangsHeist.isMode() and multiplayer) or gametyperules & GTR_RINGSLINGER)) // part of the first if
+		or player.mo.eflags & MFE_GOOWATER
+			S_StartSound(player.mo, sfx_s3k87)
+			P_SetObjectMomZ(player.mo, ((39/4)*3/2)*FRACUNIT)
+			player.mo.state = S_PLAY_SPRING
+		else
+			if (player.mo.flags2 & MF2_OBJECTFLIP) then
+				player.mo.flags2 = $ & ~(MF2_OBJECTFLIP)
+			else
+				player.mo.flags2 = $ | MF2_OBJECTFLIP
+			end
+		end
+	end
+	if player.mo.skin == "vvvsonic"
+		return true
+	end
+end)
+
+addHook("PlayerThink", function(player)
+	// match nerf prevention
+	if not (player and player.mo and player.mo.valid) return end
+	if player.mo.skin != "vvvsonic" return end
+
+	if player.vvvmatchnerfs == nil
+		player.vvvmatchnerfs = 0
+	end
+	player.vvvmatchnerfs = ps_matchnerfs.value // defined in bouncy scripts - load him first.
+	
+	/*
+	if player.vvvmatchnerfs
+	and gametyperules & GTR_RINGSLINGER
+		R_SetPlayerSkin(player, "sonic")
+		CONS_Printf(player, "You cannot play as Vvvvv Sonic in Ringslinger gametypes.")
+	end
+	*/
+end)
+
+
+

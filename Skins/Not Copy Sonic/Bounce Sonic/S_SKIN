@@ -1,0 +1,17 @@
+name = bouncesonic
+flags = SF_SUPER
+realname = Bouncy_Sonic
+supername = Bouncing_Hedgehog
+hudname = B.SON
+startcolor = 96
+prefcolor = Velveeta
+supercolor = BouncyKnight
+ability = CA_NONE
+actionspd = 60
+jumpfactor = 0
+normalspeed = 36
+thrustfactor = 5
+accelstart = 96
+acceleration = 40
+contspeed = 17
+contangle = 3

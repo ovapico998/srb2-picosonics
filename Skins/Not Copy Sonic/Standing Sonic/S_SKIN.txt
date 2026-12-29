@@ -1,0 +1,16 @@
+name = standingsonic
+realname = Standing_Sonic
+hudname = Sonic
+ability = CA_THOK
+normalspeed = 36
+actionspd = 60
+thrustfactor = 5
+accelstart = 96
+acceleration = 40
+prefcolor = Blue
+supercolor = Gold
+jumpfactor = 1
+runspeed = 28
+flags = SF_RUNONWATER|SF_SUPER
+
+DSJUMP = DSEJUMP

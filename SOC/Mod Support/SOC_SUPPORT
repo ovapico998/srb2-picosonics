@@ -1,0 +1,5 @@
+# Freeslots for these states are freeslotted in the lua script.
+
+# X Momentum Faceplant State
+Sprite2 SPR2_SHIT
+Default = SPR2_PAIN

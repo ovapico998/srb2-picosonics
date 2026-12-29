@@ -1,0 +1,3 @@
+- Lil Sonic -
+Hitting a checkpoint as Lil Sonic, switching to another character, and dying will have you half scale. This can be fixed by switching between Lil Sonic again.
+A bug relating to the Super Jump may render some sprites unusable. This may have been fixed but I'm putting this here just in case.

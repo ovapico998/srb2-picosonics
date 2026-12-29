@@ -1,0 +1,149 @@
+//instashield v7
+//by hazepastel
+
+// all freeslots moved to the dedicated script
+/*
+freeslot(
+	"MT_LILINSTASHIELD",
+	"S_LILINSTASHIELD",
+	"S_LILINSTASHIELD1A",
+	"S_LILINSTASHIELD1B",
+	"S_LILINSTASHIELD2A",
+	"S_LILINSTASHIELD2B",
+	"S_LILINSTASHIELD3A",
+	"S_LILINSTASHIELD3B",
+	"S_LILINSTASHIELD4A",
+	"S_LILINSTASHIELD4B",
+	"S_LILINSTASHIELD5A",
+	"S_LILINSTASHIELD5B",
+	"S_LILINSTASHIELD6A",
+	"S_LILINSTASHIELD6B",
+	"SPR_LWSP"
+)
+*/
+
+mobjinfo[MT_LILINSTASHIELD] = {
+	doomednum = -1,
+	spawnhealth = 1,
+	spawnstate = S_LILINSTASHIELD,
+	radius = 48*FRACUNIT,
+	height = 48*FRACUNIT,
+	flags = MF_NOGRAVITY|MF_NOBLOCKMAP|MF_NOCLIPHEIGHT
+}
+
+local instaskin = "lilsonic"
+
+local function CheckSkin(mo)
+	if not (mo and mo.valid) return end // why would you use this without a mo
+	if not (mo.player and mo.player.valid) return end // or with a player? ...okay this one's a bit more required but still
+	if mo.skin == instaskin
+	or mo.skin == "picoronic"
+	or mo.skin == "picoslammyt"
+	or (mo.skin == "picoyonic" and not mo.player.becomebouncysonic and not mo.player.yonicdoublejumped) // why we did player here
+	or (mo.skin == "picojohnic" and not (mo.player.pflags & PF_THOKKED))
+		return true
+	end
+	return false
+end
+
+states[S_LILINSTASHIELD] = {SPR_NULL, 0, 1, A_CapeChase, 0, 0, S_LILINSTASHIELD1A}
+states[S_LILINSTASHIELD1A] = {SPR_LWSP, 0|FF_FULLBRIGHT, 1, A_CapeChase, 0, 0, S_LILINSTASHIELD1B}
+states[S_LILINSTASHIELD1B] = {SPR_NULL, 0, 1, A_CapeChase, 0, 0, S_LILINSTASHIELD2A}
+states[S_LILINSTASHIELD2A] = {SPR_LWSP, 1|FF_FULLBRIGHT, 1, A_CapeChase, 0, 0, S_LILINSTASHIELD2B}
+states[S_LILINSTASHIELD2B] = {SPR_NULL, 0, 1, A_CapeChase, 0, 0, S_LILINSTASHIELD3A}
+states[S_LILINSTASHIELD3A] = {SPR_LWSP, 2|FF_FULLBRIGHT, 1, A_CapeChase, 0, 0, S_LILINSTASHIELD3B}
+states[S_LILINSTASHIELD3B] = {SPR_NULL, 0, 1, A_CapeChase, 0, 0, S_LILINSTASHIELD4A}
+states[S_LILINSTASHIELD4A] = {SPR_LWSP, 3|FF_FULLBRIGHT, 1, A_CapeChase, 0, 0, S_LILINSTASHIELD4B}
+states[S_LILINSTASHIELD4B] = {SPR_NULL, 0, 1, A_CapeChase, 0, 0, S_LILINSTASHIELD5A}
+states[S_LILINSTASHIELD5A] = {SPR_LWSP, 4|FF_FULLBRIGHT, 1, A_CapeChase, 0, 0, S_LILINSTASHIELD5B}
+states[S_LILINSTASHIELD5B] = {SPR_NULL, 0, 1, A_CapeChase, 0, 0, S_LILINSTASHIELD6A}
+states[S_LILINSTASHIELD6A] = {SPR_LWSP, 5|FF_FULLBRIGHT, 1, A_CapeChase, 0, 0, S_LILINSTASHIELD6B}
+states[S_LILINSTASHIELD6B] = {SPR_NULL, 0, 1, A_CapeChase, 0, 0, S_NULL}
+
+addHook("JumpSpinSpecial", function(player)
+	if (CheckSkin(player.mo)) and not (player.glidetime) and not (player.pflags & (PF_SHIELDABILITY|PF_SPINDOWN)) and not player.lilsuperjumping and not player.powers[pw_super]
+		S_StartSound(player.mo, sfx_s3k42)
+		local instashield = P_SpawnMobjFromMobj(player.mo, 0, 0, 0, MT_LILINSTASHIELD)
+		instashield.target = player.mo
+		instashield.spritexscale = $*3/2
+		instashield.spriteyscale = $*3/2
+		if not (player.mo.colorized)
+			instashield.flash = true
+		end
+		player.mo.tracer = instashield
+		player.pflags = $ & ~PF_SPINNING
+		player.glidetime = 5
+		player.powers[pw_strong] = $|STR_GUARD
+		//player.shieldscale = 0
+		return true
+	end
+end)
+
+addHook("JumpSpinSpecial", function(player)
+	if (player.mo.skin == "picoslammyt") and not (player.glidetime) and not (player.pflags & (PF_SHIELDABILITY|PF_SPINDOWN)) and not player.picoslamdive and not player.picoslampogo and not player.picoslamdashed and not player.powers[pw_super]
+		S_StartSound(player.mo, sfx_s3k42)
+		local instashield = P_SpawnMobjFromMobj(player.mo, 0, 0, 0, MT_LILINSTASHIELD)
+		instashield.target = player.mo
+		instashield.spritexscale = $*3/2
+		instashield.spriteyscale = $*3/2
+		if not (player.mo.colorized)	
+			instashield.flash = true
+		end
+		player.mo.tracer = instashield
+		player.pflags = $ & ~PF_SPINNING
+		player.glidetime = 5
+		player.powers[pw_strong] = $|STR_GUARD
+		player.picoslaminstashielded = 1
+		//player.shieldscale = 0
+		return true
+	end
+end)
+
+addHook("MobjThinker", function(insta)
+	if (insta.target)
+		if (insta.target.state != S_PLAY_JUMP)
+		and (insta.target.state != S_PLAY_LILDROPDASH)
+		and (insta.target.player and insta.target.skin == instaskin)
+			if insta.flash
+				insta.target.colorized = false
+			end
+			pcall(P_RemoveMobj, insta)
+			return
+		end
+		if insta.flash
+			if (insta.sprite == SPR_NULL)
+				insta.target.colorized = false
+			else
+				insta.target.colorized = false
+				insta.target.frame = ($ & FF_FRAMEMASK)|FF_FULLBRIGHT
+			end
+		end
+	end
+end, MT_LILINSTASHIELD)
+
+addHook("MobjRemoved", function(insta)
+	if not (insta.target) or not (insta.target.player) return nil end
+	//insta.target.player.shieldscale = skins[insta.target.skin].shieldscale
+	insta.target.player.powers[pw_strong] = $ & ~STR_GUARD
+end, MT_LILINSTASHIELD)
+
+addHook("MobjMoveCollide", function(insta, mobj)
+	if not (insta.valid) or not (insta.target) return nil end
+	if not (insta.z-FixedMul(24*FRACUNIT, insta.scale) > mobj.z+mobj.height) and not(mobj.z-FixedMul(24*FRACUNIT, insta.scale) > insta.z+insta.height)
+		if (mobj.flags & MF_SPECIAL) and mobj.valid and not (mobj.flags & MF_PAIN)
+			P_TouchSpecialThing(mobj, insta.target, false)
+			return false
+		end
+		if (mobj.flags & MF_MONITOR) and (mobj.health)
+			if (P_MobjFlip(insta.target)*insta.target.momz) < 0
+				insta.target.momz = -$
+			end
+			P_KillMobj(mobj, insta, insta.target)
+			return false
+		end
+		if (mobj.flags & MF_PUSHABLE) and (mobj.flags & MF_SHOOTABLE)
+			P_KillMobj(mobj, insta, insta.target)
+			return false
+		end
+	end
+end, MT_LILINSTASHIELD)

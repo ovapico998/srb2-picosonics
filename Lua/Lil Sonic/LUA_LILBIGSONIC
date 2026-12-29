@@ -1,0 +1,296 @@
+// final boss
+// big sonic
+// note:
+// big sonic should be freeslotted beforehand.
+
+addHook("BossThinker", function(mo)
+	if mo.dead == nil
+		mo.dead = 0
+	end
+	if mo and mo.valid
+	and mo.target and mo.target.valid and mo.target.player
+	and gamemap == 27
+	and mapheaderinfo[gamemap].lvlttl == "Black Core"
+	and mo.dead == 0
+		if mo.target.skin == "lilsonic"
+		or ps_bigsonicoverwrite.value
+			P_SpawnMobjFromMobj(mo, 0, 0, 0, MT_BIGSONIC)
+			P_KillMobj(mo, nil, nil)
+			mo.dead = 1
+		end
+	end
+end, MT_CYBRAKDEMON) // big sonic boss
+// other work in SOC_DILCLON
+
+addHook("MobjSpawn", function(mo)
+if not (mo and mo.valid) return end
+if not (mo.target and mo.target.valid and mo.target.player) return end
+	if ultimatemode
+		mo.health = mo.info.spawnhealth + 6 // 6 extra hitpoints... 20 hp
+	end
+	
+	/*
+	local beginstr = "<".."\x84".."Big Sonic".."\x80>".." EN GUARDE, "
+	
+	if mo.target.skin == "lilsonic"
+		chatprint("<".."\x84".."Big Sonic".."\x80>".." EN GUARDE, LITTLE ONE! WE SHALL BATTLE TO THE DEATH!")
+	elseif mo.target.skin == "bouncesonic"
+		chatprint("<".."\x84".."Big Sonic".."\x80>".." EN GUARDE, BOUNCY ONE! WE SHALL BATTLE TO THE DEATH!")
+	elseif mo.target.skin == "copysonic"
+		chatprint("<".."\x84".."Big Sonic".."\x80>".." EN GUARDE, FORGOTTEN ONE! WE SHALL BATTLE TO THE DEATH!")
+	elseif mo.target.skin == "picoronic"
+		chatprint("<".."\x84".."Big Sonic".."\x80>".." EN GUARDE, RED ONE! WE SHALL BATTLE TO THE DEATH!")
+	elseif mo.target.skin == "metsonsonic"
+		chatprint("<".."\x84".."Big Sonic".."\x80>".." EN GUARDE, FLOATY ONE! WE SHALL BATTLE TO THE DEATH!")
+	elseif mo.target.skin == "tailssonic"
+		chatprint("<".."\x84".."Big Sonic".."\x80>".." EN GUARDE, MUTATED ONE! WE SHALL BATTLE TO THE DEATH!")
+	elseif mo.target.skin == "knuxsonic"
+		chatprint("<".."\x84".."Big Sonic".."\x80>".." EN GUARDE, DIGGY ONE! WE SHALL BATTLE TO THE DEATH!")
+	elseif mo.target.skin == "picoslammyt"
+		chatprint("<".."\x84".."Big Sonic".."\x80>".." EN GUARDE, SLAMMY ONE! WE SHALL BATTLE TO THE DEATH!")
+	elseif mo.target.skin == "sonic"
+	or mo.target.skin == "adventuresonic"
+	or mo.target.skin == "modernsonic"
+	or mo.target.skin == "altsonic"
+	or mo.target.skin == "crystalsonic"
+	or mo.target.skin == "mars"
+	or mo.target.skin == "tails"
+	or mo.target.skin == "knuckles"
+		chatprint("<".."\x84".."Big Sonic".."\x80>".." EN GUARDE, NORMAL ONE! WE SHALL BATTLE TO THE DEATH!")
+	elseif mo.target.skin == "metalsonic"
+		chatprint("<".."\x84".."Big Sonic".."\x80>".." EN GUARDE, METALLIC ONE! WE SHALL BATTLE TO THE DEATH!")
+	else
+		chatprint("<".."\x84".."Big Sonic".."\x80>".." EN GUARDE! WE SHALL BATTLE TO THE DEATH!")
+	end
+	
+	local charstr = "LITTLE ONE"
+	local endstr = " WE SHALL BATTLE TO THE DEATH!"
+	local message = tostring(beginstr + charstr + endstr)
+	chatprint(message)
+	print(message)
+	*/
+	
+end, MT_BIGSONIC)
+
+addHook("MobjThinker", function(mo)
+	if not (mo and mo.valid) return end
+	if mo.didmessage == nil
+		mo.didmessage = 0
+	end
+	if mo.didmessage return end
+	if mo.target and mo.target.valid and mo.target.player
+		local beginstr = "<".."\x84".."Big Sonic".."\x80>".." EN GUARDE, "
+		
+		local charstr = "NORMAL ONE"
+		if mo.target.skin == "lilsonic"
+			charstr = "LITTLE ONE"
+		elseif mo.target.skin == "bouncesonic"
+			charstr = "BOUNCY ONE"
+		elseif mo.target.skin == "copysonic"
+			charstr = "FORGOTTEN ONE"
+		elseif mo.target.skin == "picoronic"
+			charstr = "RED ONE"
+		elseif mo.target.skin == "metsonsonic"
+			charstr = "FLOATY ONE"
+		elseif mo.target.skin == "tailssonic"
+			charstr = "MUTATED ONE"
+		elseif mo.target.skin == "knuxsonic"
+			charstr = "DIGGYY ONE"
+		elseif mo.target.skin == "picoslammyt"
+			charstr = "SLAMMY ONE"
+		elseif mo.target.skin == "picoyonic"
+			charstr = "YELLOW ONE"
+		elseif mo.target.skin == "picojohnic"
+			charstr = "CLUMSY ONE"
+		elseif mo.target.skin == "goofysonic"
+		or mo.target.skin == "flyingsonic"
+			charstr = "GOOFY ONE"
+		elseif mo.target.skin == "metalsonic"
+		or mo.target.skin == "2.1metalsonic"
+		or mo.target.skin == "greenmetalsonic"
+		or mo.target.skin == "superopmetal"
+			charstr = "METALLIC ONE"
+		// actual sonic time
+		// includes mods
+		elseif mo.target.skin == "sonic" // vanilla sonic
+		or mo.target.skin == "adventuresonic" // sasonic
+		or mo.target.skin == "xsonic" // there's some drama with you... i just don't know what... xsonic
+		or mo.target.skin == "altsonic" // no support of the creator's actions... altsonic
+		or mo.target.skin == "crystalsonic" // ditto, crystalsonic
+		or mo.target.skin == "altssnsonic" // alt ssnsonic
+		or mo.target.skin == "modernsonic" // modern sonic
+		or mo.target.skin == "fsonic" // fsonic
+		or mo.target.skin == "juniosonic" // junio sonic
+		or mo.target.skin == "msonic" // neo sonic (weird skin name, bud)
+		or mo.target.skin == "mars" // mars sonic (yours too)
+		or mo.target.skin == "xmassonic" // xmas sonic, you might also have drama unfortunately
+		or mo.target.skin == "handdrawn" // handdrawn (overhauled legacy trio)
+		or mo.target.skin == "ssnsonic" // ssnsonic
+		or mo.target.skin == "ssnsonichd" // ssnsonichd
+		or mo.target.skin == "s3sonic" // s3 sonic
+		or mo.target.skin == "sonic2" // s2 sonic
+		or mo.target.skin == "fdsonic" // final demo sonic
+		or mo.target.skin == "2.0sonic" // 2.0 sonic (2.0 port)
+		or mo.target.skin == "hessesonic" // tyson hesse sonic
+		or mo.target.skin == "superopsonic" // super op sonic, from ova pico's old-ish super op chars mod
+			charstr = "SLIGHTLY LESS LITTLE ONE"
+		elseif mo.target.skin == "skip"
+			charstr = "RESOURCEFUL ONE"
+		elseif mo.target.skin == "jana"
+			charstr = "SWORD-WIELDER"
+		elseif mo.target.skin == "kou"
+			charstr = "BOASTFUL ONE"
+		elseif mo.target.skin == "echoes"
+			charstr = "YOU TWO"
+		elseif mo.target.skin == "sms" // sms...
+			charstr = "Super Mystic Sonic"
+		elseif mo.target.skin == "eggman"
+		or mo.target.skin == "eggette"
+			charstr = "MY MORTAL ENEMY"
+		elseif mo.target.skin == "tails"
+		or mo.target.skin == "2.0tails"
+		or mo.target.skin == "lessunique"
+		or mo.target.skin == "knuckles"
+		or mo.target.skin == "2.0knuckles"
+		or mo.target.skin == "2.1knuckles"
+		or mo.target.skin == "chrispymarriage"
+		or mo.target.skin == "fang"
+		or mo.target.skin == "amy"
+			charstr = "FAMILIAR ONE"
+		end
+		/*
+		if mo.target.skin == "lilsonic"
+			chatprint("<".."\x84".."Big Sonic".."\x80>".." EN GUARDE, LITTLE ONE! WE SHALL BATTLE TO THE DEATH!")
+		elseif mo.target.skin == "bouncesonic"
+			chatprint("<".."\x84".."Big Sonic".."\x80>".." EN GUARDE, BOUNCY ONE! WE SHALL BATTLE TO THE DEATH!")
+		elseif mo.target.skin == "copysonic"
+			chatprint("<".."\x84".."Big Sonic".."\x80>".." EN GUARDE, FORGOTTEN ONE! WE SHALL BATTLE TO THE DEATH!")
+		elseif mo.target.skin == "picoronic"
+			chatprint("<".."\x84".."Big Sonic".."\x80>".." EN GUARDE, RED ONE! WE SHALL BATTLE TO THE DEATH!")
+		elseif mo.target.skin == "metsonsonic"
+			chatprint("<".."\x84".."Big Sonic".."\x80>".." EN GUARDE, FLOATY ONE! WE SHALL BATTLE TO THE DEATH!")
+		elseif mo.target.skin == "tailssonic"
+			chatprint("<".."\x84".."Big Sonic".."\x80>".." EN GUARDE, MUTATED ONE! WE SHALL BATTLE TO THE DEATH!")
+		elseif mo.target.skin == "knuxsonic"
+			chatprint("<".."\x84".."Big Sonic".."\x80>".." EN GUARDE, DIGGY ONE! WE SHALL BATTLE TO THE DEATH!")
+		elseif mo.target.skin == "picoslammyt"
+			chatprint("<".."\x84".."Big Sonic".."\x80>".." EN GUARDE, SLAMMY ONE! WE SHALL BATTLE TO THE DEATH!")
+		elseif mo.target.skin == "sonic"
+		or mo.target.skin == "adventuresonic"
+		or mo.target.skin == "modernsonic"
+		or mo.target.skin == "altsonic"
+		or mo.target.skin == "crystalsonic"
+		or mo.target.skin == "mars"
+		or mo.target.skin == "tails"
+		or mo.target.skin == "knuckles"
+			chatprint("<".."\x84".."Big Sonic".."\x80>".." EN GUARDE, NORMAL ONE! WE SHALL BATTLE TO THE DEATH!")
+		elseif mo.target.skin == "metalsonic"
+			chatprint("<".."\x84".."Big Sonic".."\x80>".." EN GUARDE, METALLIC ONE! WE SHALL BATTLE TO THE DEATH!")
+		else
+			chatprint("<".."\x84".."Big Sonic".."\x80>".." EN GUARDE! WE SHALL BATTLE TO THE DEATH!")
+		end
+		*/
+
+		local endstr = "! WE SHALL BATTLE TO THE DEATH!"
+		local message = tostring(beginstr + charstr + endstr)
+		// sms
+		if mo.target.skin == "sms"
+			message = "<".."\x84".."Big Sonic".."\x80>".." Aw crap. It's... "..charstr.."... Spare me!"
+		end
+		if mo.didmessage == 0
+			if multiplayer
+				chatprint(message)
+			else
+				print(message)
+			end
+		end
+		mo.didmessage = 1
+	end
+end, MT_BIGSONIC)
+
+/*
+	if multiplayer
+	and mo.dead = 0
+		chatprint("<".."\x84".."Big Sonic".."\x80>".." YOU'LL PAY FOR THIS!")
+	else
+		print("<".."\x84".."Big Sonic".."\x80>".." YOU'LL PAY FOR THIS!")
+	end
+*/
+-- death message
+-- kinda unused rn tho
+
+local function BossRingSpawn(mo)
+	if mo and mo.valid
+	and mo.target and mo.target.valid and mo.target.type == MT_BIGSONIC
+		if mo.imset == nil
+			mo.imset = 0
+		end
+		mo.scale = FRACUNIT
+		if mo.imset == 0
+			if not ultimatemode // if we're ultimate mode, we keep 'em at normal scale speed... so 2x speed! he's hell!
+				mo.momx = $/2
+				mo.momy = $/2
+				mo.momz = $/2
+			end
+			mo.imset = 1
+		end
+	end
+end
+
+addHook("MobjThinker", BossRingSpawn, MT_THROWNAUTOMATIC)
+addHook("MobjThinker", BossRingSpawn, MT_REDRING)
+addHook("MobjThinker", BossRingSpawn, MT_THROWNEXPLOSION)
+
+addHook("MobjThinker", function(mo)
+	if not (mo and mo.valid) return end
+	
+	if mo.bigsonjumptimer == nil
+		mo.bigsonjumptimer = 3*TICRATE // he jumps! after 3 seconds...
+	end
+	
+	if mo.extravalue2
+		Pico_FiringThink(mo, 0, 0)
+	end
+	
+	// because custom rawsetted actions don't work in soc
+	// we need to do it the lua way!
+	
+	
+	if mo.state == S_BIGSON_FIRE1
+		Pico_BigSonicAutomaticFire(mo, MT_THROWNAUTOMATIC, 0)
+	end
+	
+	if mo.state == S_BIGSON_FIRE2
+		Pico_StopFire(mo, 0, 0)
+		mo.ididaturretfire = 0
+	end
+	
+	if mo.bigsonjumptimer > 0
+	and P_IsObjectOnGround(mo)
+	and mo.health <= 5 // if we're in pinch phase
+		mo.bigsonjumptimer = $-1
+		if not (mo.bigsonjumptimer)
+			if ultimatemode
+				P_SetObjectMomZ(mo, (39*mo.scale)/4)
+				S_StartSound(mo, sfx_jump)
+				S_StartSound(mo, sfx_kc5b)
+			else
+				P_SetObjectMomZ(mo, (39*FRACUNIT)/4)
+				S_StartSound(mo, sfx_jump)
+			end
+			if ultimatemode
+				mo.bigsonjumptimer = 2*TICRATE
+			else
+				mo.bigsonjumptimer = 3*TICRATE
+			end
+		end
+	end
+end, MT_BIGSONIC)
+
+
+
+
+
+
+
+

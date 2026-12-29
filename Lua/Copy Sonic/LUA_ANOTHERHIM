@@ -1,0 +1,359 @@
+local PS = PicoSonics
+
+states[S_PLAY_ROARINGRUN] = {
+	sprite = SPR_PLAY,
+	frame = SPR2_RKNI,
+	tics = -1,
+}
+
+addHook("PlayerThink", function(player)
+	if not (player.mo and player.mo.valid) return end
+	if player.mo.skin ~= "copysonic" return end
+	if player.picocopyabilityselect == nil
+		player.picocopyabilityselect = 1
+	end
+	if player.picocopycustom1time == nil
+		player.picocopycustom1time = 0
+	end
+	if player.cmd.buttons & BT_CUSTOM1
+		player.picocopycustom1time = $ + 1
+	else
+		player.picocopycustom1time = 0
+	end
+	if player.picocopyability == nil
+		player.picocopyability = CA_THOK
+	end
+	if player.picocopyactionspd == nil
+		player.picocopyactionspd = 60*FRACUNIT
+	end
+	if player.picocopyfufilled == nil
+		player.picocopyfufilled = 0
+	end
+	if player.picocopythokcount == nil
+		player.picocopythokcount = 0
+	end
+	
+	if player.picocopyfufilled == 2
+	and not player.powers[pw_super]
+		if (player.speed >= FixedMul(player.runspeed, player.mo.scale)
+		and (P_IsObjectOnGround(player.mo) or player.mo.state == S_PLAY_RUN)
+		and not (player.skidtime))
+		and not player.powers[pw_carry]
+		and not (player.pflags & PF_SPINNING)
+			player.mo.state = S_PLAY_ROARINGRUN
+		elseif player.mo.state == S_PLAY_ROARINGRUN
+			player.mo.state = S_PLAY_WALK
+		end
+	elseif player.mo.state == S_PLAY_ROARINGRUN
+		player.mo.state = S_PLAY_WALK
+	end
+	
+	local amsuper = player.powers[pw_super] >= 1
+	local AmIFloored = (P_IsObjectOnGround(player.mo) or player.mo.eflags & MFE_JUSTHITFLOOR or player.mo.floorz == player.mo.z)
+	if player.mo.eflags & MFE_VERTICALFLIP
+		AmIFloored = (P_IsObjectOnGround(player.mo) or player.mo.eflags & MFE_JUSTHITFLOOR or player.mo.ceilingz == player.mo.z)
+	end
+	
+	/*
+	// now, the ability wheel
+	// when pressing custom 1, you will select 1 of the many vanilla abilities here
+	// example: the thok
+	if player.picocopyabilityselect == 1
+		player.picocopyability = CA_THOK
+		player.picocopyactionspd = 60*FRACUNIT
+	else
+		player.picocopyability = CA_NONE
+		player.picocopyactionspd = 60*FRACUNIT
+	end
+	
+	player.charability = player.picocopyability
+	player.actionspd = player.picocopyactionspd
+	
+	if player.picocopycustom1time == 1
+	and AmIFloored
+		S_StartSound(player.mo, sfx_s3k55, player)
+		player.picocopyabilityselect = $ + 1
+		if player.picocopyabilityselect > 7
+			player.picocopyabilityselect = 1
+		end
+	end
+	*/
+	
+	if not amsuper // if not super
+	and (multiplayer or player.powers[pw_shield] & SH_FIREFLOWER) // and we're in multiplayer or have the fire flower
+		if player.powers[pw_shield] & SH_FIREFLOWER 
+			if player.picocopyfufilled == 2
+				if player.skincolor == SKINCOLOR_PICODARKKNIGHT
+					player.mo.color = SKINCOLOR_PICODARKKNIGHTFIRE
+				elseif player.skincolor == SKINCOLOR_PICOLIGHTCREATOR
+					player.mo.color = SKINCOLOR_PICOLIGHTCREATORFIRE
+				end
+			else
+				player.mo.color = SKINCOLOR_FOUNDATION
+			end
+		elseif player.ctfteam == 1 // red ctf
+			player.mo.color = SKINCOLOR_COPY_CTFRED
+		elseif player.ctfteam == 2 // blue ctf
+			player.mo.color = SKINCOLOR_COPY_CTFBLUE
+		// we can be any of our custom skincolors...
+		/*
+		elseif player.skincolor ~= SKINCOLOR_COPY_CTFBLUE
+		and player.skincolor ~= SKINCOLOR_COPY_CTFRED
+		and player.skincolor ~= SKINCOLOR_COPY_PAINTGREEN
+		// and these specific ones...
+		and player.skincolor ~= SKINCOLOR_AETHER
+		and player.skincolor ~= SKINCOLOR_SLATE
+		and player.skincolor ~= SKINCOLOR_BLUEBELL
+		and player.skincolor ~= SKINCOLOR_ARCTIC
+		and player.skincolor ~= SKINCOLOR_MINT
+		and player.skincolor ~= SKINCOLOR_JADE
+		and player.skincolor ~= SKINCOLOR_VOLCANIC
+		and player.skincolor ~= SKINCOLOR_SALMON
+		and player.skincolor ~= SKINCOLOR_MAUVE
+		and player.skincolor ~= SKINCOLOR_VAPOR
+		and player.skincolor ~= SKINCOLOR_MAJESTY
+		and player.skincolor ~= SKINCOLOR_LILAC
+		and player.skincolor ~= SKINCOLOR_CLOUDY
+		and player.skincolor ~= SKINCOLOR_KETCHUP
+		// these are some player specifics i know
+		and player.skincolor ~= SKINCOLOR_ISLAND // shinyskink
+		and player.skincolor ~= SKINCOLOR_GALAXY // pico (e the hedgehog)
+		and player.skincolor ~= SKINCOLOR_SHAMROCK // pico (normal)
+			player.mo.color = skins[player.mo.skin].prefcolor // normally moonstone
+		*/
+		end
+	end
+	if player.skincolor == SKINCOLOR_COPY_CTFBLUE
+	or player.skincolor == SKINCOLOR_COPY_CTFRED
+	or player.skincolor == SKINCOLOR_COPY_PAINTGREEN
+	or player.skincolor == SKINCOLOR_COPY_PAINTPINK
+	or player.skincolor == SKINCOLOR_COPY_PAINTGOLD
+	or player.skincolor == SKINCOLOR_COPY_PAINTORANGE
+	// not painted
+	or player.skincolor == SKINCOLOR_BOUNCEVELVEETA
+	or player.skincolor == SKINCOLOR_PICOTRUEFORM
+	or player.skincolor == SKINCOLOR_RONICZARQA
+	or player.skincolor == SKINCOLOR_PICOLILWARRIOR
+	or player.skincolor == SKINCOLOR_PICOSLUDGE
+	or player.skincolor == SKINCOLOR_PICOCHUCKLEHOG
+	or player.skincolor == SKINCOLOR_PICOCOLDBLOOD
+	or player.skincolor == SKINCOLOR_PICOPUKEMKII
+	or player.skincolor == SKINCOLOR_PICODASTUPIDCOLOR
+	or player.skincolor == SKINCOLOR_PICODASMARTCOLOR
+	or player.skincolor == SKINCOLOR_AETHER
+	or player.skincolor == SKINCOLOR_JADE
+	or player.skincolor == SKINCOLOR_SIBERITE
+	or player.skincolor == SKINCOLOR_GARNET
+	or player.skincolor == SKINCOLOR_BOULDER
+	or player.skincolor == SKINCOLOR_MAUVE
+	or player.skincolor == SKINCOLOR_ISLAND
+	or player.skincolor == SKINCOLOR_JET
+	or player.skincolor == SKINCOLOR_VAPOR
+		player.picocopyfufilled = 1
+	elseif player.skincolor == SKINCOLOR_PICODARKKNIGHT
+	or player.skincolor == SKINCOLOR_PICODARKKNIGHTFIRE
+	or player.skincolor == SKINCOLOR_PICOLIGHTCREATOR
+	or player.skincolor == SKINCOLOR_PICOLIGHTCREATORFIRE
+		player.picocopyfufilled = 2
+	else
+		player.picocopyfufilled = 0
+	end
+	
+	if AmIFloored
+		player.picocopythokcount = 0
+	end
+	
+	if (player.panim == PA_WALK or player.panim == PA_RUN or player.panim == PA_DASH)
+	and not player.secondjump
+	and not AmIFloored
+		player.mo.state = S_PLAY_SPRING
+	end
+	
+
+	if AmIFloored
+	and player.picocopyabilityselect == 6
+	and player.pstate ~= PA_IDLE
+	and not (player.pflags & PF_STARTDASH)
+	and player.cmd.buttons & BT_CUSTOM2
+		P_InstaThrust(player.mo, player.mo.angle, 80*FRACUNIT)
+		P_SpawnThokMobj(player)
+	end
+	
+	
+	if player.picocopyfufilled == 2
+	and not player.powers[pw_super]
+		if (player.speed >= FixedMul(player.runspeed, player.mo.scale)
+		and (P_IsObjectOnGround(player.mo) or player.mo.state == S_PLAY_RUN)
+		and not (player.skidtime))
+		and not player.powers[pw_carry]
+		and not (player.pflags & PF_SPINNING)
+			player.mo.state = S_PLAY_ROARINGRUN
+		elseif player.mo.state == S_PLAY_ROARINGRUN
+			player.mo.state = S_PLAY_WALK
+		end
+	elseif player.mo.state == S_PLAY_ROARINGRUN
+		player.mo.state = S_PLAY_WALK
+	end
+	
+	if player.picocopyfufilled == 2
+		if player.skincolor == SKINCOLOR_PICOLIGHTCREATOR
+		or player.skincolor == SKINCOLOR_PICOLIGHTCREATORFIRE
+			player.mo.spriteyoffset = 15/2*sin(FixedAngle(leveltime*FRACUNIT*4))
+		else
+			player.mo.spriteyoffset = 11/2*sin(FixedAngle(leveltime*FRACUNIT*4))
+		end
+	else
+		player.mo.spriteyoffset = 0
+	end
+	
+	//if player.picocopyfufilled == 3
+	if player.picocopyfufilled == 2
+	and not (player.ctfteam == 1 or player.ctfteam == 2)
+		if player.skincolor == SKINCOLOR_PICOLIGHTCREATOR
+		or player.skincolor == SKINCOLOR_PICOLIGHTCREATOR
+			if (leveltime % 2 == 0)
+				local knightghost = P_SpawnGhostMobj(player.mo)
+				knightghost.frame = player.mo.frame
+				knightghost.imbouncy = true
+				knightghost.fuse = 16
+				P_InstaThrust(knightghost, player.mo.angle+ANGLE_180, 16*player.mo.scale)
+			end
+		else
+			if (leveltime % 2 == 0)
+				local knightghost = P_SpawnGhostMobj(player.mo)
+				knightghost.frame = player.mo.frame
+				knightghost.imbouncy = true
+				knightghost.fuse = 16
+				P_InstaThrust(knightghost, player.mo.angle+ANGLE_180, 12*player.mo.scale)
+			end
+		end
+	end
+	
+	local flip = player.mo.eflags & MFE_VERTICALFLIP
+	local surfaceheight = player.mo.watertop
+	if flip
+		surfaceheight = player.mo.waterbottom
+	end
+	local playerbottom = player.mo.z
+	if flip
+		playerbottom = player.mo.z + player.mo.height
+	end
+	local doifit = (player.mo.ceilingz - surfaceheight) >= player.mo.height
+	if flip
+		doifit = (surfaceheight - player.mo.floorz) >= player.mo.height
+	end
+	
+	if player.picocopyfufilled == 2
+		player.charflags = $|SF_RUNONWATER
+	else
+		player.charflags = $ & ~SF_RUNONWATER
+	end
+	
+	/*
+	if not player.powers[pw_carry]
+	and not player.homing
+		if abs(playerbottom - surfaceheight) < FixedMul(30*FRACUNIT, player.mo.scale)
+			if player.mo.state == S_PLAY_ROARINGRUN // if we're running as rory, run on water!
+			and player.speed > FixedMul(player.runspeed, player.mo.scale)
+				player.mo.z = surfaceheight
+				local splishtype = MT_SPLISH
+				if player.mo.eflags & MFE_TOUCHLAVA
+					splishtype = MT_LAVASPLISH
+				end
+				local waterz = player.mo.watertop
+				if flip
+					waterz = player.mo.waterbottom - FixedMul(mobjinfo[splishtype].height, player.mo.scale)
+				end
+				local watermobj = P_SpawnMobj(player.mo.x, player.mo.y, waterz, splishtype)
+				if (watermobj and watermobj.valid)
+					if player.mo.eflags & MFE_GOOWATER
+						S_StartSound(watermobj, sfx_ghit)
+					elseif player.mo.eflags & MFE_TOUCHLAVA
+						S_StartSound(watermobj, sfx_splash)
+					else
+						S_StartSound(watermobj, sfx_wslap)
+					end
+					if player.mo.eflags & MFE_VERTICALFLIP
+						watermobj.flags2 = $|MF2_OBJECTFLIP|MF2_VERTICALFLIP
+					end
+					watermobj.scale = player.mo.scale
+				end
+			end
+		end
+	end
+	*/
+end)
+
+/*
+hud.add( function(v, player, camera)
+	if player and player.mo and player.mo.valid
+	and player.mo.skin == "copysonic"
+		local thisx = hudinfo[HUD_RINGS].x
+		local thisy = hudinfo[HUD_RINGS].y+10
+		if player.picocopyabilityselect == 1
+			v.drawString(thisx, thisy, "Ability: Thok", V_HUDTRANS|V_SNAPTOLEFT|V_SNAPTOTOP)
+		elseif player.picocopyabilityselect == 2
+			v.drawString(thisx, thisy, "Ability: Triple Jump", V_HUDTRANS|V_SNAPTOLEFT|V_SNAPTOTOP)
+		elseif player.picocopyabilityselect == 3
+			v.drawString(thisx, thisy, "Ability: Float", V_HUDTRANS|V_SNAPTOLEFT|V_SNAPTOTOP)
+		else
+			v.drawString(thisx, thisy, "Ability: None", V_HUDTRANS|V_SNAPTOLEFT|V_SNAPTOTOP)
+		end
+	end
+end)
+*/
+
+addHook("AbilitySpecial", function(player)
+	if not (player.mo and player.mo.valid) return end
+	if player.mo.skin ~= "copysonic" return end
+	if not player.picocopyfufilled return end
+	if player.pflags & PF_THOKKED
+		return true
+	end
+	local donerfs = (gametyperules & GTR_RINGSLINGER and ps_matchnerfs.value)
+	local actionspd = FixedMul(player.mo.scale, player.actionspd)
+	if player.picocopyfufilled == 2
+	and donerfs == 0
+		if player.skincolor == SKINCOLOR_PICOLIGHTCREATOR
+		or player.skincolor == SKINCOLOR_PICOLIGHTCREATOR
+			actionspd = FixedMul(player.mo.scale, player.actionspd + (player.picocopythokcount * 15*FRACUNIT))
+		else
+			actionspd = FixedMul(player.mo.scale, player.actionspd + (player.picocopythokcount * 10*FRACUNIT))
+		end
+	end
+	if player.mo.eflags & MFE_UNDERWATER
+		actionspd = $/2
+	end
+	P_InstaThrust(player.mo, player.mo.angle, actionspd)
+	P_SpawnThokMobj(player)
+	S_StartSound(player.mo, sfx_thok)
+	if player.picocopyfufilled == 2
+		player.pflags = $ & ~PF_SPINNING
+		player.picocopythokcount = $ + 1
+	else
+		if player.picocopythokcount < 2
+			player.pflags = $ & ~PF_SPINNING
+			player.picocopythokcount = $ + 1
+		else
+			player.pflags = $|PF_THOKKED 
+		end
+	end
+	return true
+end)
+
+addHook("MobjDamage", function(mo, infl, source, dmgt)
+	if not (mo and mo.valid) return end
+	if not (mo.flags & MF_ENEMY or mo.flags & MF_BOSS) return end
+	
+	if not (infl and infl.valid and infl.player and infl.player.valid) return end
+	
+	if infl.skin ~= "copysonic" return end
+	
+	if infl.player.picocopyfufilled == 2
+	and infl.skin == "copysonic"
+		S_StartSound(infl, sfx_csthkb)
+	end
+end)
+
+
+

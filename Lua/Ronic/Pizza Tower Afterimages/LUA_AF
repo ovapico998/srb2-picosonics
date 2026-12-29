@@ -1,0 +1,86 @@
+/*
+freeslot("SKINCOLOR_AIRONIC1")
+freeslot("SKINCOLOR_AIRONIC2")
+*/
+-- all freeslots moved to dedicated script
+
+skincolors[SKINCOLOR_AIRONIC1] = {
+    name = "Retro Orange",
+    ramp = {53,53,53,53,53,53,53,53,53,44,44,44,44,44,44,44},
+    invcolor = SKINCOLOR_AIRONIC2,
+    invshade = 0,
+    chatcolor = V_REDMAP,
+    accessible = true
+}
+//freeslot("SKINCOLOR_SOAPAIREALLYGREEN")
+
+skincolors[SKINCOLOR_AIRONIC2] = {
+    name = "Retro Red",
+    ramp = {38,38,38,38,38,38,38,38,38,47,47,47,47,47,47,47},
+    invcolor = SKINCOLOR_AIRONIC1,
+    invshade = 0,
+    chatcolor = V_REDMAP,
+    accessible = true
+}
+
+skincolors[SKINCOLOR_AIRONIC3] = {
+    name = "Retro Purple",
+    ramp = {164,164,164,164,164,164,164,164,164,169,169,169,169,169,169,169},
+    invcolor = SKINCOLOR_AIRONIC1,
+    invshade = 0,
+    chatcolor = V_PURPLEMAP,
+    accessible = true
+}
+
+skincolors[SKINCOLOR_AIRONIC4] = {
+    name = "Retro Dark Purple",
+    ramp = {167,167,167,167,167,167,167,167,167,31,31,31,31,31,31,31},
+    invcolor = SKINCOLOR_AIRONIC1,
+    invshade = 0,
+    chatcolor = V_PURPLEMAP,
+    accessible = true
+}
+
+addHook("PlayerThink", function(p)
+	if not (p and p.valid)
+		return
+	end
+	if not (p.mo and p.mo.valid)
+		return
+	end
+
+	if not p.ptaiinit
+		p.ptaiinit = 1
+		p.ptaiframewait = 0
+		p.ptaicolor = 1
+		p.ptaicanai = 0
+		p.ptaispecialskin = 0
+		return
+	end
+
+    local me = p.mo
+	local skin = skins[me.skin]
+	
+	if me.skin ~= "picoronic" return end
+			
+	//make after images when we're going fast!!!
+	if (p.speed >= (p.runspeed*10/7))
+	and not (p.ronicsupercutscene)
+	and not (p.pflags & PF_STARTDASH)
+	and (p.playerstate == PST_LIVE)
+		p.ptaicanai = 1
+		PizzaTowerAfterImages(p, me, p.ptaicolor)
+		if not p.ptaiframewait
+			p.ptaiframewait = 3
+			if p.ptaicolor == 1
+				p.ptaicolor = 2
+			else
+				p.ptaicolor = 1
+			end
+		else
+			p.ptaiframewait = $ -1
+		end
+	else
+		p.ptaicanai = 0
+	end
+end)

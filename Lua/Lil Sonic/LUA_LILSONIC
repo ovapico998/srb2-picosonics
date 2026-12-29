@@ -1,0 +1,391 @@
+/*
+freeslot("sfx_lsjpre", "sfx_lsjhol", "sfx_lsjrel", 
+"S_PLAY_LILSUPERJUMP"
+)
+*/
+// all freeslots moved to the freeslots script
+
+addHook("PlayerSpawn", function(player)
+	if not (player.mo and player.mo.valid) return end
+	if player.mo.skin != "lilsonic" return end
+	player.lilcanreset = 0
+	player.lilsuperjumping = 0
+	player.lilspringcurl = false
+	if player.mo.skin == "lilsonic"
+		if player.mo.scale >= player.mo.scale*FRACUNIT
+			player.mo.scale = FRACUNIT/2
+		end
+		player.imlilsonic = 1
+		player.lilbasescale = player.mo.scale
+		player.lilwhirlwindcount = 0
+	end
+end) // lil sonic spawning
+
+states[S_PLAY_LILSUPERJUMP] = {
+	sprite = SPR_PLAY,
+	frame = SPR2_SPNG,
+	tics = 1,
+	nextstate = S_PLAY_LILSUPERJUMP
+}
+
+sfxinfo[sfx_lsjpre].caption = "Super Jump start"
+sfxinfo[sfx_lsjhol].caption = "Super Jump hold"
+sfxinfo[sfx_lsjrel].caption = "Super Jump release"
+sfxinfo[sfx_bshit].caption = "Big groan"
+
+addHook("PlayerSpawn", function(player)
+	if player.mo and player.mo.valid 
+	and player.mo.skin == "lilsonic" then
+		player.lilspringcurl = false
+	end
+end) // other spawn stuff
+
+// main script
+addHook("PlayerThink", function(player)
+	if not (player.mo and player.mo.valid) return end
+	if player.mo.skin != "lilsonic" return end
+	
+	if player.exiting
+		if player.lilsuperjumping == 1
+			player.mo.state = S_PLAY_FALL
+			player.lilsuperjumping = 0
+			S_StartSound(player.mo, sfx_cdfm16)
+			S_StartSound(player.mo, sfx_s3k51)
+		end
+	return end
+	if player.pflags & PF_FULLSTASIS return end
+	if player.pflags & PF_STASIS return end
+	if player.playerstate == PST_DEAD return end
+	if player.powers[pw_carry] == CR_NIGHTSMODE
+		return // might do nights code here
+	end
+	if player.lilbasescale != player.mo.scale
+		if not player.imlilsonic
+			player.lilbasescale = player.mo.scale
+		else
+			player.lilbasescale = player.mo.scale * 2
+		end
+	end
+	if player.mo.scale > FRACUNIT/2
+		player.mo.destscale = FRACUNIT/2
+		player.imlilsonic = 1
+	end
+	if player.lilsuperjumping == nil
+		player.lilsuperjumping = 0
+	end
+	if player.lilsuperjumpcharge == nil
+		player.lilsuperjumpcharge = 0
+	end
+	if player.lilsuperjumpcharge2 == nil
+		player.lilsuperjumpcharge2 = 0
+	end
+	if player.lilsuperjumpspeed == nil
+		player.lilsuperjumpspeed = 32
+	end
+	if player.lilspringcurl == nil
+		player.lilspringcurl = false
+	end
+	if player.lilpresjumpspeed == nil
+		player.lilpresjumpspeed = 0
+	end
+	if player.imlilsonic == nil
+		player.imlilsonic = 0
+	end
+	if player.lilsjumpfalling == nil
+		player.lilsjumpfalling = false
+	end
+	if player.lilforcesuperjump == nil
+		player.lilforcesuperjump = false
+	end
+	
+	if player.mo.state == S_PLAY_LILDROPDASH
+	or P_PlayerShouldUseSpinHeight(player)
+		player.mo.height = P_GetPlayerSpinHeight(player)
+	else
+		player.mo.height = P_GetPlayerHeight(player)
+	end
+	
+	// fang heist support
+	// for super jump
+	if FangsHeist
+	and FangsHeist.isMode()
+	and multiplayer
+		player.lilfangheist = 1
+	else
+		player.lilfangheist = 0
+	end
+	
+	/*
+	-- fix this later
+	-- camera goes down
+	if player.mo.state == S_PLAY_LILDROPDASH
+		player.height = P_GetPlayerSpinHeight(player)
+	end
+	*/
+	
+	if player.lilforcesuperjump
+		S_StartSound(player.mo, sfx_lsjrel)
+		player.lilpresjumpspeed = max(60*player.mo.scale, player.speed)
+		player.lilsuperjumping = 1
+		player.lilsuperjumpspeed = 32
+		player.lilforcesuperjump = 0
+		S_StopSoundByID(player.mo, sfx_lsjhol)
+		S_StopSoundByID(player.mo, sfx_lsjpre)
+	end
+	if player.cmd.buttons & BT_CUSTOM1
+	and player.lilsuperjumping == 0
+	and (P_IsObjectOnGround(player.mo) or (player.mo.eflags & MFE_JUSTHITFLOOR))
+	and not P_PlayerInPain(player)
+	if player.lilsuperjumpcharge == 0
+		S_StartSound(player.mo, sfx_lsjpre)
+	end
+	
+	local sjumpcharged = player.lilsuperjumpcharge >= TICRATE/2
+	if player.gotflag
+		sjumpcharged = player.lilsuperjumpcharge >= TICRATE
+	end
+	
+	/*
+	if not player.gotflag
+		player.normalspeed = 0*FRACUNIT
+	end
+	*/
+	
+	player.lilsuperjumpcharge = $ + 1
+		if not S_SoundPlaying(player.mo, sfx_lsjhol) 
+		and not S_SoundPlaying(player.mo, sfx_lsjpre) then
+			S_StartSound(player.mo, sfx_lsjhol)
+		end
+		if sjumpcharged
+			if player.gotflag
+				S_StartSound(player.mo, sfx_lsjrel)
+				player.lilpresjumpspeed = player.speed
+				P_SetObjectMomZ(player.mo, 24*FRACUNIT)
+				player.mo.state = S_PLAY_SPRING
+				player.lilsuperjumpspeed = 32
+				player.lilsuperjumpcharge = 0
+				player.lilsuperjumpcharge2 = 0
+				S_StopSoundByID(player.mo, sfx_lsjhol)
+				S_StopSoundByID(player.mo, sfx_lsjpre)
+			else
+				S_StartSound(player.mo, sfx_lsjrel)
+				player.lilpresjumpspeed = player.speed
+				player.lilsuperjumping = 1
+				player.lilsuperjumpspeed = 32
+				player.lilsuperjumpcharge = 0
+				player.lilsuperjumpcharge2 = 0
+				S_StopSoundByID(player.mo, sfx_lsjhol)
+				S_StopSoundByID(player.mo, sfx_lsjpre)
+				//player.normalspeed = skins[player.mo.skin].normalspeed
+			end
+		end
+	else
+		S_StopSoundByID(player.mo, sfx_lsjhol)
+		S_StopSoundByID(player.mo, sfx_lsjpre)
+		//player.normalspeed = skins[player.mo.skin].normalspeed
+		player.lilsuperjumpcharge = 0
+	end
+	if player.lilsuperjumping == 1
+	and player.mo.skin == "lilsonic"
+		P_SetObjectMomZ(player.mo, player.lilsuperjumpspeed*player.mo.scale, false)
+		P_InstaThrust(player.mo, player.mo.angle, 0*FRACUNIT)
+		P_SpawnThokMobj(player)
+		player.mo.state = S_PLAY_LILSUPERJUMP
+		player.pflags = $|PF_JUMPED
+		player.lilspring_twirl = true
+		if player.lilfangheist
+			player.heist.attack_cooldown = TICRATE
+			player.heist.attack_time = G+1 // G was in the code idk what it meant, but keeping it at 1 will make it stop when groundpounding ends probably
+		end
+		if player.lilsuperjumpspeed < 128
+			player.lilsuperjumpspeed = $ + 1
+		else
+			player.lilsuperjumpcharge2 = $ + 1
+			if player.lilsuperjumpcharge2 >= 1/4*TICRATE
+				player.lilsuperjumping = 0
+				player.pflags = $|PF_JUMPED
+				player.mo.state = S_PLAY_JUMP
+				player.lilsuperjumpspeed = 32
+				S_StartSound(player.mo, sfx_spin)
+				player.lilspring_twirl = false
+			end
+		end
+		
+		if player.cmd.buttons & BT_USE
+			player.lilsuperjumping = 0
+			player.lilsuperjumpcharge = 0
+			P_InstaThrust(player.mo, player.mo.angle, max(40*player.mo.scale, player.lilpresjumpspeed))
+			player.lilpresjumpspeed = 0
+			player.drawangle = player.mo.angle
+			S_StartSound(player.mo, sfx_zoom)
+			player.pflags = $|PF_JUMPED
+			player.mo.state = S_PLAY_JUMP
+			player.lilspring_twirl = false
+		end
+
+		local height = player.mo.ceilingz
+		if player.mo.eflags & MFE_VERTICALFLIP
+			height = player.mo.floorz
+		end
+		
+		local hit = (player.mo.z+player.mo.height == height) 
+		if player.mo.eflags & MFE_VERTICALFLIP 
+			hit = (player.mo.z == height)
+		end
+
+		if P_PlayerInPain(player)
+		or hit
+			if hit
+				player.mo.state = S_PLAY_FALL
+			end
+			player.pflags = $ & ~PF_JUMPED
+			player.lilsjumpfalling = true
+			player.lilsuperjumping = 0
+			player.lilsuperjumpspeed = 32
+			player.lilspring_twirl = false
+		end
+	end
+	if player.mo and player.mo.valid 
+	and player.mo.skin == "lilsonic" then
+		if (P_IsObjectOnGround(player.mo) or (player.mo.eflags & MFE_JUSTHITFLOOR)) 
+		or player.powers[pw_justsprung] then
+			player.lilspringcurl = false
+			player.lilsjumpfalling = false
+			player.lilwhirlwindcount = 0
+		end
+		if not (P_IsObjectOnGround(player.mo)) and player.lilspringcurl == false and ((player.mo.state == S_PLAY_SPRING) or (player.mo.state == S_PLAY_FALL)) and (player.cmd.buttons & BT_SPIN)
+		and not player.lilsjumpfalling 
+		and player.mo.skin == "lilsonic" then
+			player.pflags = $1|PF_JUMPED
+			player.mo.state = S_PLAY_JUMP
+			player.lilspringcurl = true
+			S_StartSound(player.mo, sfx_cdfm20)
+			S_StartSound(player.mo, sfx_cdfm35)
+			if (player.pflags & PF_SPINNING) then
+				player.pflags = $1 & ~PF_SPINNING
+			end
+			if (player.pflags & PF_THOKKED) then
+				player.pflags = $1 & ~PF_THOKKED
+			end
+		end
+	end
+end) // main script
+
+
+addHook("PlayerThink", function(player)
+	if not (player.mo and player.mo.valid) return end
+	if player.mo.skin == "lilsonic"
+		player.lilcanreset = 1
+	elseif player.lilcanreset == 1
+	and player.mo.scale <= FRACUNIT/2
+	and player.imlilsonic
+		if player.lilbasescale > FRACUNIT/2
+			player.mo.destscale = player.lilbasescale
+		end
+		player.lilcanreset = 0
+		player.imlilsonic = 0
+	end
+end) // scale stuff
+
+
+local function lilspring_twirl(mo)
+	//assign player to a variable to make our lives a little bit easier (and our code a little bit readable)
+	local player = mo.player
+	//is player.liltwirl_angle assigned? if not, create it.
+	if player.liltwirl_angle == nil then
+		player.lilspring_twirl = false
+		player.liltwirl_angle = 0	//starts at 0
+	end
+	//clear the spring twirl flag when we are at 0 momz...?
+	if mo.skin != "lilsonic" -- if we're not lil sonic...
+		player.lilspring_twirl = false -- no twirls allowed. because this script is for our boy only.
+	end
+	if mo.momz == 0 and player.lilspring_twirl == true then
+		player.lilspring_twirl = false
+	end
+	//are we currently in the spring animation?
+	if mo.state == S_PLAY_LILSUPERJUMP and player.lilspring_twirl == true then
+		//add to our twirl angle
+		player.liltwirl_angle = player.liltwirl_angle + FixedAngle(mo.momz * 2)
+		//make our draw angle twirl angle, therefore showing us spinning when we hit a spring
+		player.drawangle = player.liltwirl_angle
+	end
+end
+
+addHook("MobjThinker", function(mo)
+	if not (mo and mo.valid) return end
+	if not (mo.player and mo.skin == "lilsonic") return end
+
+	lilspring_twirl(mo)
+
+end, MT_PLAYER)
+
+
+addHook("ShieldSpecial", function(player)
+	if player.mo.skin != "lilsonic"
+		return 
+	end
+	if player.lilsuperjumping
+		return true
+	end
+	if (player.powers[pw_shield] & SH_NOSTACK) == SH_WHIRLWIND
+	and player.mo.skin == "lilsonic"
+		P_SetObjectMomZ(player.mo, (39*FRACUNIT)/4, false)
+		S_StartSound(player.mo, sfx_wdjump)
+		player.lilsjumpfalling = true
+		if player.lilwhirlwindcount < 1
+			player.lilwhirlwindcount = $ + 1
+		else
+			player.pflags = $1|PF_SHIELDABILITY
+		end
+		player.mo.state = S_PLAY_FALL
+		return true
+	end
+end) // shield special
+
+/*
+// medium bubbles now give lil sonic air
+// because he's small
+// but these don't fill up the entire timer.
+// instead, it only fills up half
+// but it works
+
+addHook("MobjMoveCollide", function(tm, mo) // tm is bubble, mo is player
+	if mo and mo.valid and mo.player
+	and tm and tm.valid
+		local player = mo.player
+		if not mo.skin == "lilsonic" return end
+		player.powers[pw_underwater] = min($ + 10*TICRATE,20*TICRATE)
+		mo.state = S_PLAY_GASP
+		S_StartSound(mo, sfx_gasp)
+	end
+end, MT_MEDIUMBUBBLE)
+*/
+
+// fang heist superjump support
+// basically the same deal as bouncy's
+addHook("MobjMoveCollide", function(mover, notmover)
+	// redundant, but still useful, check if we exist and are a player
+	if not (mover and mover.valid and mover.player) return end
+	// we only want player to player collisions, so if our mobj has no player data...
+	if not (notmover and notmover.valid and notmover.player) return end
+	// then we don't do anything.
+	if mover.skin != "lilsonic" return end
+	// only do it if we're lil sonic, btw!
+
+	// this time it's the super jump
+
+	if mover.player.lilfangheist
+	and mover.player.lilsuperjumping
+	and mover.player.cmd.buttons & BT_SPIN
+	and mover.player.heist.attack_cooldown <= 0
+//	and mover.player.cmd.buttons & BT_SPIN // remove maybe?
+		mover.player.heist.attack_time = G+1 // G+1
+		mover.player.heist.attack_cooldown = TICRATE
+	end
+end, MT_PLAYER)
+
+
+
+
+

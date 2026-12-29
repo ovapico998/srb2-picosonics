@@ -1,0 +1,20 @@
+name = tailssonic
+flags = SF_SUPER
+RealName = Tails_Sonic
+HudName = T.Son
+ability = CA_FLY
+ability2 = CA2_SPINDASH
+normalspeed = 36
+runspeed = 28
+actionspd = 100
+mindash = 15
+maxdash = 70
+prefcolor = Persimmon
+Supercolor = Orange
+jumpfactor = 1.1
+shieldscale = 1
+flags = SF_SUPER|SF_RUNONWATER|SF_NONIGHTSSUPER|SF_NOSUPERSPRITES
+followitem = MT_TAILSOVERLAY
+
+DSPUTPUT = sfx_s3kba
+DSPUDPUD = sfx_s3kbb

@@ -1,0 +1,54 @@
+~ Misc ~
+Sonic Team Junior for Sonic's sprites, the Speed Thok, and more.
+Tour de Pizza for both sound and concepts used between Lil Sonic and Ronic (https://pizzatowerguy.itch.io/pizza-tower-demo, https://store.steampowered.com/app/2231450/Pizza_Tower/)
+(Notably, this includes the Super Jump Move, and Ronic's afterimages)
+Summitsphere for Antonblast. That game was a partial inspiration for Bouncy Sonic's ground pound. (https://store.steampowered.com/app/1887400/ANTONBLAST/)
+Toby Fox for the theming of "User".
+
+~ Gameplay/Characters ~
+Marilyn/Speccy, technically, for the original idea behind Bouncy Sonic. (SRB2 OS Post Link: https://discord.com/channels/357945222111428609/357945601855586304/1204851972935524362)
+Sls64LGamingBro for the Drop Dash script(s) (https://mb.srb2.org/addons/drop-dash-mania.5427/)
+Dirk The Husky for the Drop Dash sprites, and the Insta Shield script/sprites (https://mb.srb2.org/addons/insta-shield.1207/, look above for drop dash utilization)
+clairebun, for Fang Popgun Modifications, the L_Choose, and the L_DoBrakes script (https://mb.srb2.org/threads/fang-popgun-modifications.29211/, https://wiki.srb2.org/wiki/User:Clairebun/Sandbox/Common_Lua_Functions#L_Choose, https://wiki.srb2.org/wiki/User:Clairebun/Sandbox/Common_Lua_Functions#L_DoBrakes)
+luigi budd for the Pizza Tower styled afterimages (https://mb.srb2.org/addons/pizza-tower-styled-afterimages.4825/)
+Inazuma and their team for RushChars' sol forms (https://mb.srb2.org/addons/rushchars-blaze-and-marine.3831/)
+Although it's likely a common function, I sourced "Safe Freeslot" from another mod. I believe it was either XSonic (https://mb.srb2.org/addons/x-sonic.7372/) or Adventure Sonic (https://mb.srb2.org/addons/adventure-sonic-v1-9.3589/).
+XSonic is by BlueBlur, and Adventure Sonic is by MetalWario and Golden Shine. If you recognize this specific implementation of the function as yours, please let me know.
+Although only a v2.2 development sprite, I did use the FSonic (https://mb.srb2.org/threads/the-fsonic-double-combo.27701/) port for Ronic's sprites. So there's those.
+FFlare, for Tails Sonic's flying sprites (https://mb.srb2.org/addons/fflare-aka-flare-flying-sonic-remake-v1-6-1.779/)
+Seezee for Superman Sonic (https://mb.srb2.org/threads/superman-sonic-v1-0-0.27993/). Notably, plenty of the chars use his non-super floating running sprites
+I/O Commands (like Bomb Sonic's old moveset) are by Icezer, from AltSonic. (https://mb.srb2.org/addons/crystal-sonic.500/). I do not condone or support any actions the creator of this mod has performed.
+Icezer for the super colors "Radiance", "Hallowed", "Grape", "Prismarine", and "Radish". Again, don't do what Icezer did.
+SuperPhanto for the super color "Slate".
+These super colors were sourced from SuperColors Revamp (https://mb.srb2.org/addons/supercolors-revamp.3599/), by Icezer again.
+(Note, I believe that "Icezer" also be their deadname? Don't know too well. Simply referring to them by the name due to their MB profile having it as the name.)
+ChrispyChars for the "Marble" sound effect.
+DaStupidSonic for the character of DaStupidSonic, inspiration for the respective skincolor, and suggesting the music for Standing Sonic's super form.
+SRB2 Discord User Baldi (as of 2/1/2026) for the original character of Slammy T.
+Overhauled Legacy Trios (and STJR, SSNTails) for SSNSonic's sprites.
+Cross Momentum (XMomentum) for the concept of the delayed jump-thok. As well as DaStupidSonic, technically.
+Skateboard Sonic (by Team Saltshakers & Valus) for DSS Hud Code.
+frozenLake for "Changable Secondary Colors", or secondcolor for v2.1. (https://mb.srb2.org/threads/changable-secondary-colors.22746/)
+Fboy99 for Updated Peelout, for Unmetal Sonic's Super Dash sprites.
+BattleTweaksSprites, for Unmetal Sonic's Dashmode sprites, and Unmetal Sonic's super XTRAA0 sprite. I have no clue who made it, so do contact me for credit if you made the sprites!
+
+
+~ Music~ 
+gr1zzly for the Black Knife Genesis Cover (https://www.youtube.com/watch?v=n0BuZUGYpNI)
+Inferno, and the many people who adopted the MCSonic mod for Ronic's super music (https://mb.srb2.org/addons/max-control-pack.2726/)
+
+~ Misc ~
+Ova Pico for all the concepts (not all of the assets, just the concepts) for the mod.
+You, for playing the mod, PicoSonics.
+
+~ Compat List ~
+Here's a (hopefully) definitive list of all mods PicoSonics is (or should be) compatible with.
+
+Any sprite containing SPR_SHIT. Including Cross Momentum.
+Milne (HorizonChars) Kicking.
+Ringslinger Neo
+Ringslinger Revolution (Bomb Sonic)
+Fang's Heist (Character Select Icons, a-la the bonus characters extra wad)
+RushChars (Sol forms)
+Footsteps
+For DaStupidSonic, any mod which modifies rollangle. Mainly for his shoes, which move with it.

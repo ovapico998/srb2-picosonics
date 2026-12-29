@@ -1,0 +1,361 @@
+local PS = PicoSonics
+local myskin = "picoronic"
+
+sfxinfo[sfx_prstpn].caption = "Step"
+sfxinfo[sfx_prstpw].caption = "Step"
+
+local function P_SpawnRonicSkidDust(player, radius, sound) -- source code conversion; i assume i'm (EeveeEuphoria) the one that did this since i didn't credit anyone lol. sorry if i stole this from you
+    local particle = P_SpawnMobjFromMobj(player.mo, 0, 0, 0, MT_SPINDUST)
+    local xn = P_RandomChance(FRACUNIT/2)
+    local yn = P_RandomChance(FRACUNIT/2)
+    if xn then xn = -1 else xn = 1 end
+    if yn then yn = -1 else yn = 1 end
+
+    local x = particle.x + (xn * (FixedMul(radius,P_RandomFixed()) << FRACBITS))
+    local y = particle.y + (yn * (FixedMul(radius,P_RandomFixed()) << FRACBITS))
+    local z = particle.z --+ (PS.Random_Range(0, FRACUNIT-1))
+    P_MoveOrigin(particle, x, y, z)
+    particle.tics = 10
+    particle.scale = (2*player.mo.scale)/3
+    particle.momx = player.mo.momx/4
+    particle.momy = player.mo.momy/4
+    P_SetScale(particle, particle.destscale)
+    P_SetObjectMomZ(particle, FRACUNIT, false)
+    if player.powers[pw_super] then
+        P_SetObjectMomZ(particle, FRACUNIT*3, false)
+    end
+
+    if player.mo.eflags & (MFE_UNDERWATER|MFE_TOUCHWATER) then -- smoke looks weird underwater
+        particle.state = S_SPLISH1
+    end
+
+    if sound then
+        S_StartSound(player.mo, sfx_s3k7e)
+    end
+    return particle -- the one thing the original version of this didn't do, smh smh
+end
+
+addHook("PlayerThink", function(player)
+	if not (player.mo and player.mo.valid) return end // we're in the game - no spectators!
+	if player.mo.skin != myskin return end // we're ronic
+
+	if player.ronicfireticks == nil
+		player.ronicfireticks = 0
+	end
+	if player.ronicspinbut == nil
+		player.ronicspinbut = 0
+	end
+	if player.picoronicmatchnerfs == nil
+		player.picoronicmatchnerfs = 1
+	end
+	if player.roniccutsceneticks == nil
+		player.roniccutsceneticks = 5*TICRATE
+	end
+	if player.ronicsupercutscene == nil
+		player.ronicsupercutscene = 0
+	end
+	if player.ronicthokcount == nil
+		player.ronicthokcount = 0
+	end
+	if player.picoronicfootsteps == nil
+		player.picoronicfootsteps = 1
+	end
+	if player.roniclastframe == nil
+		player.roniclastframe = 0
+	end
+	
+	if player.ronicsupercutscene
+		if player.roniccutsceneticks
+			player.roniccutsceneticks = $ - 1
+			player.mo.state = S_PLAY_SUPER_TRANS1
+			player.mo.frame = A
+			//player.mo.state = S_PLAY_FLOAT
+			P_InstaThrust(player.mo, player.mo.angle, 0*FRACUNIT)
+			P_SetObjectMomZ(player.mo, 0*FRACUNIT)
+			if not player.roniccutsceneticks
+				S_StopSoundByID(player.mo, sfx_trpowr)
+				player.ronicsupercutscene = 0
+				P_NukeEnemies(player.mo, player.mo, 2304*FRACUNIT)
+				P_FlashPal(player, PAL_NUKE, TICRATE/2)
+				//player.mo.state = S_PLAY_SPRING
+				//player.mo.state = S_PLAY_SUPER_TRANS6
+				P_SetObjectMomZ(player.mo, ((39*FRACUNIT)/4)*3)
+				S_StartSound(player.mo, sfx_bkpoof)
+				for i = 0, 31 do
+					local angle = i * ANGLE_22h
+					local distance = 40 * FRACUNIT
+					local x = player.mo.x + FixedMul(sin(angle), distance)
+					local y = player.mo.y + FixedMul(cos(angle), distance)
+					local z = player.mo.z
+
+					local explode = P_SpawnMobj(x, y, z, MT_SUPERSPARK)
+					explode.momx = FixedMul(sin(angle), distance)
+					explode.momy = FixedMul(cos(angle), distance)
+				end
+				player.ronicdidsuper = 1
+			end
+		end
+	end
+	
+	player.picoronicmatchnerfs = ps_matchnerfs.value
+	
+	if P_IsObjectOnGround(player.mo)
+		player.ronicfireticks = $ + 1
+		player.ronicdidsuper = 0
+		player.ronicthokcount = 0
+	else
+		player.ronicfireticks = 0
+	end
+	
+	if player.cmd.buttons & BT_SPIN
+		player.ronicspinbut = $ + 1
+	else
+		player.ronicspinbut = 0
+	end
+	
+	if player.speed >= (player.runspeed)+6*player.mo.scale // 28+6=34
+	and (player.powers[pw_shield] & SH_NOSTACK) == SH_ELEMENTAL
+	and not (player.mo.eflags & MFE_UNDERWATER)
+	and P_IsObjectOnGround(player.mo)
+		P_ElementalFire(player)
+	end
+	
+	if player.powers[pw_super] >= 1
+	or (player.solchar and player.solchar.istransformed)
+		if not P_IsObjectOnGround(player.mo)
+			if player.mo.state == S_PLAY_WALK
+				player.mo.state = S_PLAY_FLOAT
+			end
+			if player.speed > 5*player.mo.scale
+			and (P_MobjFlip(player.mo)*player.mo.momz <= 0)
+			and (player.cmd.buttons & BT_SPIN and player.pflags & PF_JUMPED)
+				if (player.panim != PA_RUN and player.panim != PA_WALK)
+					if (player.speed >= FixedMul(player.runspeed, player.mo.scale))
+						player.mo.state = S_PLAY_FLOAT_RUN
+					else
+						player.mo.state = S_PLAY_FLOAT
+					end
+				end
+				P_SetObjectMomZ(player.mo, 0*FRACUNIT)
+				player.pflags = $ & ~(PF_STARTJUMP|PF_SPINNING)
+				player.secondjump = 1
+			end
+		end
+	end
+	
+	local imonwater = player.mo.eflags & MFE_TOUCHWATER
+	local imrunningonwater = player.mo.eflags & MFE_TOUCHWATER and player.panim == PA_RUN and P_IsObjectOnGround(player.mo)
+	local mysfx = sfx_prstpn
+	
+	if P_IsObjectOnGround(player.mo)
+		if (player.speed > player.runspeed) and player.mo.state == S_PLAY_RUN and not imonwater then
+			local part = P_SpawnRonicSkidDust(player, player.mo.radius/FRACUNIT, false)
+			part.destscale = (player.mo.scale/4)+(player.mo.scale/2)
+			part.scalespeed = FRACUNIT/19
+		end
+		
+		if imonwater
+		or player.mo.eflags & MFE_UNDERWATER
+			mysfx = sfx_prstpw
+		end
+		
+		if player.mo.frame ~= player.roniclastframe
+		and not imrunningonwater
+		and player.picoronicfootsteps
+			if player.panim == PA_WALK
+				if (player.mo.frame == 3 or player.mo.frame == 7)
+					S_StartSound(player.mo, mysfx)
+				end
+			elseif player.panim == PA_RUN
+				if (player.mo.frame == 0 or player.mo.frame == 2)
+					S_StartSound(player.mo, mysfx)
+				end
+			end
+		end
+	end
+	
+	player.roniclastframe = player.mo.frame
+end)
+
+
+addHook("AbilitySpecial", function(player)
+	if not (player.mo and player.mo.valid) return end
+	if player.mo.skin != myskin return end
+	
+	local ronicpowerup = (player.powers[pw_super] >= 1) or (player.solchar and player.solchar.istransformed)
+	
+	if player.pflags & PF_THOKKED
+	and not (player.solchar and player.solchar.istransformed)
+		return
+	end
+	if player.pflags & PF_THOKKED
+	and (player.solchar and player.solchar.istransformed)
+		if not player.ronicsupercutscene
+		and not player.ronicdidsuper
+			player.ronicsupercutscene = 1
+			player.roniccutsceneticks = 3*TICRATE
+			S_StartSound(player.mo, sfx_trpowr)
+		end
+		return
+	end
+	
+	if ronicpowerup
+		for i = 0, 31 do
+			local angle = i * ANGLE_22h
+			local distance = 40 * FRACUNIT
+			local x = player.mo.x + FixedMul(sin(angle), distance)
+			local y = player.mo.y + FixedMul(cos(angle), distance)
+			local z = player.mo.z
+
+			local explode = P_SpawnMobj(x, y, z, MT_SUPERSPARK)
+			explode.momx = FixedMul(sin(angle), distance)
+			explode.momy = FixedMul(cos(angle), distance)
+		end
+	end
+	//if player.cmd.forwardmove or player.cmd.sidemove
+	-- originally, this would check if you were moving to do the normal thok
+	if not ronicpowerup
+		player.pflags = $|PF_THOKKED
+	else
+		player.ronicthokcount = $ + 1
+		if player.ronicthokcount >= 2
+			player.pflags = $|PF_THOKKED
+		end
+	end
+	if not (player.cmd.buttons & BT_CUSTOM1)
+		if not ronicpowerup
+			player.pflags = $ & ~PF_JUMPED
+		end
+		player.pflags = $ & ~PF_SPINNING
+		player.mo.state = S_PLAY_FALL
+		player.mo.momz = 0
+		P_SpawnGhostMobj(player.mo)
+		/*
+		local addition = max(min(45*FRACUNIT, ((player.speed)-55*FRACUNIT)), 0)
+		if player.speed >= 55*FRACUNIT
+		and (player.cmd.buttons & BT_CUSTOM1)
+			P_SetObjectMomZ(player.mo, (6*FRACUNIT + addition))
+		end
+		*/
+		if ronicpowerup
+			P_InstaThrust(player.mo, player.mo.angle, max(40*player.mo.scale, player.speed+(45*player.mo.scale)))
+		else
+			P_InstaThrust(player.mo, player.mo.angle, player.speed+(20*player.mo.scale))
+		end
+		if PS.legacysupport
+			S_StartSound(player.mo, sfx_20zoom)
+		elseif ronicpowerup
+			S_StartSound(player.mo, sfx_cdfm16)
+			S_StartSound(player.mo, sfx_cdfm70)
+		else
+			S_StartSound(player.mo, sfx_cdfm70)
+		end
+	else
+		local addition = max(min(45*FRACUNIT, ((player.speed/2)-30*FRACUNIT)), 0)
+		local jumpheight = ((39*FRACUNIT)/4)*(2)
+		if ronicpowerup
+			jumpheight = ((39*FRACUNIT)/4)*(3)
+			addition = max(min(55*FRACUNIT, ((player.speed/2)-20*FRACUNIT)), 0)
+		end
+		if not ronicpowerup
+			player.pflags = $ & ~PF_JUMPED
+		end
+		player.pflags = $ & ~PF_SPINNING
+		player.mo.state = S_PLAY_SPRING
+		P_SpawnGhostMobj(player.mo)
+		P_SetObjectMomZ(player.mo, jumpheight + addition)
+		if PS.legacysupport
+			S_StartSound(player.mo, sfx_20spng)
+		elseif player.powers[pw_super] >= 1
+		or (player.solchar and player.solchar.istransformed)
+			S_StartSound(player.mo, sfx_cdfm16)
+			S_StartSound(player.mo, sfx_cdfm70)
+		else
+			S_StartSound(player.mo, sfx_cdfm70)
+		end
+	end
+
+end)
+
+// fire won't hurt ronic... for a while
+addHook("ShouldDamage", function(target, infl, source, damage, dmgtype)
+	if not (target and target.player and target.player.valid and target.skin == myskin)
+		return
+	end
+	
+	// use cases where we never take damage from fire
+	// if this occurs, we stop because we no damage already
+	// mainly damage cooldown
+	if target.player.powers[pw_invulnerability] return end
+	if target.player.powers[pw_flashing] return end
+	if (target.player.powers[pw_shield] & SH_PROTECTFIRE) return end
+	if target.player.exiting return end
+	
+	// if we're a player and we did it, then default behavior yo
+	if ((infl and infl.valid and infl.player) or (source and source.valid and source.player)) return end
+
+		if dmgtype == DMG_FIRE // if we're being hurt by fire...
+			if target.player.ronicfireticks <= TICRATE*5/2 then // if we're invulnerable...
+				target.player.ronicfireticks = $ + 1 // add to the timer
+				return false // don't damage. if we're above this cap, then we'll get hit, unless we're what's above!
+			end
+		else // if we're not on fire...
+			target.player.ronicfireticks = 0 // reset timer
+		end
+
+end, MT_PLAYER)
+
+addHook("SpinSpecial", function(player)
+	if not (player.mo and player.mo.valid) return end
+	if player.mo.skin != myskin return end
+
+	local myrunspeed = FixedMul(player.mo.scale, player.runspeed)
+
+	if P_IsObjectOnGround(player.mo)
+	and player.ronicspinbut == 0
+	and (player.pflags & PF_SPINNING)
+    and (player.speed > myrunspeed - myrunspeed/3)
+		player.pflags = $ & ~PF_SPINNING
+        player.mo.state = S_PLAY_WALK
+        S_StartSound(player.mo, sfx_3db16)
+		return true
+	end
+end)
+
+addHook("MobjMoveCollide", function(mover, notmover)
+	if not (mover and mover.valid and mover.player) return end
+	if not (notmover and notmover.valid) return end
+	if mover.skin != myskin return end
+	if mover.player.picoronicmatchnerfs and ((gametyperules & GTR_RINGSLINGER) or (FangsHeist and FangsHeist.isMode() and multiplayer)) return end // no killing baddies if nerfs are enabled
+	
+	if (mover.z > notmover.z+notmover.height) then return end
+	if (notmover.z > mover.z+mover.height) then return end
+
+	if mover.player.speed >= mover.player.runspeed
+		if notmover.flags & MF_ENEMY
+		or notmover.flags & MF_MONITOR
+			P_DamageMobj(notmover, mover, mover)
+		end
+		if notmover.flags & MF_BOSS
+			if not (notmover.flags2 & MF2_FRET)
+				P_DamageMobj(notmover, mover, mover)
+				if notmover.health > 0
+					P_DamageMobj(notmover, mover, mover)
+				end
+				mover.momx = -mover.momx
+				mover.momy = -mover.momy
+				P_SetObjectMomZ(mover, -mover.momz/2)
+			end
+		end
+	end
+end, MT_PLAYER)
+
+addHook("PlayerThink", function(player)
+	-- If the player JUST became super:
+	if player.powers[pw_super] == 1
+	and player.mo.skin == myskin then
+		-- Change the music to lump MUSIC, and set it as looping
+		-- (Only do it for the current player)
+		S_ChangeMusic("MCHYP", true, player)
+	end
+end)

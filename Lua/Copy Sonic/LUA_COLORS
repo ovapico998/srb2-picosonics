@@ -1,0 +1,100 @@
+skincolors[SKINCOLOR_COPY_SUPERSLATE1] = {
+    name = "Super Copied 1",
+    ramp = {0,0,0,0,0,2,4,6,8,10,170,170,170,171,172,172},
+    invcolor = SKINCOLOR_ORANGE,
+    invshade = 9,
+    chatcolor = V_BLUEMAP,
+    accessible = false
+}
+skincolors[SKINCOLOR_COPY_SUPERSLATE2] = {
+    name = "Super Copied 2",
+    ramp = {0,0,0,0,2,4,6,8,10,170,170,170,171,172,172,173},
+    invcolor = SKINCOLOR_ORANGE,
+    invshade = 9,
+    chatcolor = V_BLUEMAP,
+    accessible = false
+}
+skincolors[SKINCOLOR_COPY_SUPERSLATE3] = {
+    name = "Super Copied 3",
+    ramp = {0,0,0,2,4,6,8,10,170,170,170,171,172,172,173,173},
+    invcolor = SKINCOLOR_ORANGE,
+    invshade = 9,
+    chatcolor = V_BLUEMAP,
+    accessible = false
+}
+skincolors[SKINCOLOR_COPY_SUPERSLATE4] = {
+    name = "Super Copied 4",
+    ramp = {0,0,2,4,6,8,10,170,170,170,171,172,172,173,173,174},
+    invcolor = SKINCOLOR_ORANGE,
+    invshade = 9,
+    chatcolor = V_BLUEMAP,
+    accessible = false
+}
+skincolors[SKINCOLOR_COPY_SUPERSLATE5] = {
+    name = "Super Copied 5",
+    ramp = {0,2,4,6,8,10,170,170,170,171,172,172,173,173,174,175},
+    invcolor = SKINCOLOR_ORANGE,
+    invshade = 9,
+    chatcolor = V_BLUEMAP,
+    accessible = false
+}
+// ctf colors
+skincolors[SKINCOLOR_COPY_CTFRED] = {
+    name = "Painted Red",
+    ramp = {0,210,33,34,34,34,35,36,37,39,40,42,44,45,46,47},
+    invcolor = SKINCOLOR_COPY_CTFBLUE,
+    invshade = 7,
+    chatcolor = V_REDMAP,
+    accessible = true
+}
+skincolors[SKINCOLOR_COPY_CTFBLUE] = {
+    name = "Painted Blue",
+    ramp = {0,144,144,145,146,146,147,148,148,150,152,154,157,159,254,31},
+    invcolor = SKINCOLOR_COPY_CTFRED,
+    invshade = 7,
+    chatcolor = V_BLUEMAP,
+    accessible = true
+}
+// bonus colors for copy
+skincolors[SKINCOLOR_COPY_PAINTGREEN] = {
+    name = "Painted Green",
+    ramp = {0,2,88,89,96,98,112,113,114,114,115,116,116,117,118,118},
+    invcolor = SKINCOLOR_SIBERITE,
+    invshade = 1,
+    chatcolor = V_GREENMAP,
+    accessible = true
+}
+skincolors[SKINCOLOR_COPY_PAINTPINK] = {
+    name = "Painted Pink",
+    ramp = {0,252,208,209,210,210,32,32,33,213,214,215,215,60,42,44},
+    invcolor = SKINCOLOR_AZURE,
+    invshade = 6,
+    chatcolor = V_ROSYMAP,
+    accessible = true
+}
+skincolors[SKINCOLOR_COPY_PAINTGOLD] = {
+    name = "Painted Gold",
+    ramp = {0,80,81,82,84,84,85,85,86,66,66,67,67,77,78,78},
+    invcolor = SKINCOLOR_LAVENDER,
+    invshade = 10,
+    chatcolor = V_YELLOWMAP,
+    accessible = true
+}
+
+skincolors[SKINCOLOR_COPY_PAINTORANGE] = {
+    name = "Painted Orange",
+    ramp = {0,0,1,216,50,51,221,222,223,224,67,228,68,78,78,79},
+    invcolor = SKINCOLOR_COPY_CTFBLUE,
+    invshade = 4,
+    chatcolor = V_ORANGEMAP,
+    accessible = true
+}
+
+skincolors[SKINCOLOR_COPY_PAINTBLACK] = {
+    name = "Painted Black",
+    ramp = {6,9,13,17,20,23,25,27,29,31,31,31,31,31,31,31},
+    invcolor = SKINCOLOR_SILVER,
+    invshade = 2,
+    chatcolor = V_GRAYMAP,
+    accessible = true
+}

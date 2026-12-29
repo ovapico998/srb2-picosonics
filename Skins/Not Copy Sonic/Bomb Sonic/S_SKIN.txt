@@ -1,0 +1,16 @@
+name = bombsonic
+realname = Bomb_Sonic
+hudname = E.Son
+ability = CA_NONE
+ability2 = CA2_GUNSLINGER
+revitem = MT_BOMBSONICMOLOTOV
+normalspeed = 36
+actionspd = 60
+thrustfactor = 5
+accelstart = 96
+acceleration = 40
+prefcolor = Explosive
+supercolor = Purple
+jumpfactor = 1
+runspeed = 24
+flags = SF_NOJUMPSPIN|SF_NOJUMPDAMAGE|SF_RUNONWATER|SF_SUPER

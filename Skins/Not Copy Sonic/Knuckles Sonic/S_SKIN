@@ -1,0 +1,15 @@
+name = knuxsonic
+flags = SF_SUPER|SF_NOSUPERJUMPBOOST|SF_CANBUSTWALLS
+RealName = Knux_Sonic
+HudName = K.Son
+ability = CA_GLIDEANDCLIMB
+ability2 = CA2_SPINDASH
+normalspeed = 36
+runspeed = 28
+actionspd = 25
+mindash = 15
+maxdash = 70
+prefcolor = Chucklehog
+Supercolor = Red
+jumpfactor = 0.85
+shieldscale = 1

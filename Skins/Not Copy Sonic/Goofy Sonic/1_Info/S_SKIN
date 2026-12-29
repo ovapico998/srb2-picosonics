@@ -1,0 +1,15 @@
+name = goofysonic
+flags = SF_SUPER
+realname = Goofnic
+hudname = G.SON
+startcolor = 96
+prefcolor = Hydrangea
+supercolor = Gold
+ability = CA_THOK
+actionspd = 60
+normalspeed = 36
+thrustfactor = 5
+accelstart = 96
+acceleration = 40
+contspeed = 17
+contangle = 3

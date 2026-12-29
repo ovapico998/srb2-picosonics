@@ -1,0 +1,408 @@
+states[S_PLAY_PLATDASH] = {
+	sprite = SPR_PLAY,
+	frame = SPR2_DAIR,
+	tics = -1,
+}
+
+states[S_PLAY_PLATDRILL] = {
+	sprite = SPR_PLAY,
+	frame = SPR2_ROLL|A|FF_ANIMATE,
+	tics = -1,
+}
+
+local function P_CheckMomDown(mo, speed)
+	if mo.flags2 & MF2_OBJECTFLIP
+		if mo.momz > speed
+			return true
+		end
+	else
+		if mo.momz < speed
+			return true
+		end
+	end
+	return false
+end
+
+local function P_CheckMomUp(mo, speed)
+	if mo.flags2 & MF2_OBJECTFLIP
+		if mo.momz < speed
+			return true
+		end
+	else
+		if mo.momz > speed
+			return true
+		end
+	end
+	return false
+end
+
+local function P_DoWallBounce(player, angle)
+	if not player and player.valid return end
+	if not player.mo and player.mo.valid return end
+	if player.powers[pw_carry] == CR_NIGHTSMODE
+	or player.powers[pw_carry] == CR_NIGHTSFALL
+		return
+	end
+
+	//if player.powers[pw_pushing]
+	//and not player.platformwallbounce
+	if not player.platformwallbounce
+	and not P_IsObjectOnGround(player.mo)
+	and not P_IsObjectInGoop(player.mo)
+	and not (player.mo.state == S_PLAY_SPRING)
+	and not (player.panim == PA_PAIN)
+	and player.playerstate == PST_LIVE
+	and not player.exiting
+	and not (ps_matchnerfs.value and gametyperules & GTR_RINGSLINGER)
+	and not (player.platformerspinning and player.cmd.buttons & BT_SPIN)
+		local wallbouncesubtract = (player.platformwallbouncecount)
+		player.platformerspinning = 0
+		player.mo.state = S_PLAY_ROLL
+		player.pflags = $|PF_JUMPED
+		player.pflags = $ & ~PF_THOKKED
+		S_StartSound(player.mo, sfx_bnce2)
+		P_SetObjectMomZ(player.mo, 20*FRACUNIT - wallbouncesubtract*(FRACUNIT/2))
+		if angle
+			P_InstaThrust(player.mo, angle+ANGLE_180, 15*player.mo.scale)
+		end
+		player.platformwallbounce = 1
+		player.platformwallbouncecount = $ + 1
+	end
+end
+
+sfxinfo[sfx_marble].caption = "/"
+sfxinfo[sfx_ptpunc].caption = "Impact"
+
+addHook("PlayerThink", function(player)
+	if not (player.mo and player.mo.valid) return end
+	if player.mo.skin != "platformersonic" return end
+	
+	local myskin = skins[player.mo.skin]
+	
+	player.platformpowerup = player.powers[pw_sneakers] or player.powers[pw_super]
+	
+	if player.platformijumped == nil
+		player.platformijumped = 0
+	end
+	
+	if player.platformerspinning == nil
+		player.platformerspinning = 0
+	end
+	
+	if player.platformabilityswap == nil
+		player.platformabilityswap = 0
+	end
+	
+	if player.heistattackedcooldown == nil
+		player.heistattackedcooldown = 0
+	end
+	
+	if player.platformfalling == nil
+		player.platformfalling = 0
+	end
+	
+	if player.platformwallbounce == nil
+		player.platformwallbounce = 0
+	end
+	
+	if player.platformwallbouncecount == nil
+		player.platformwallbouncecount = 0
+	end
+	
+	//P_DoWallBounce(player)
+	
+	if FangsHeist
+	and FangsHeist.isMode()
+	and multiplayer
+		player.platformerfangheist = 1
+	else
+		player.platformerfangheist = 0
+	end
+	
+	if P_IsObjectOnGround(player.mo)
+		player.platformijumped = 0
+		player.platformabilityswap = 0
+		player.platformwallbounce = 0
+		player.platformwallbouncecount = 0
+	end
+	
+	if player.platformpowerup
+	or player.platformerspinning // platformer sonic upgrades to sonic's normal speed when using speed shoes or super
+		player.normalspeed = 36*FRACUNIT
+		player.runspeed = 28*FRACUNIT
+	else
+		player.normalspeed = myskin.normalspeed
+		player.runspeed = myskin.runspeed
+	end
+	
+	if player.platformerspinning
+		player.powers[pw_strong] = $|STR_SPRING
+	elseif player.powers[pw_strong] & STR_SPRING
+		player.powers[pw_strong] = $ & ~STR_SPRING
+	end
+	
+	/*
+	if not P_IsObjectOnGround(player.mo)
+	and player.platformerspinning
+		P_SetObjectMomZ(player.mo, -30*FRACUNIT)
+	end
+	*/
+	
+	if player.mo.state == S_PLAY_PAIN
+	or (player.powers[pw_justsprung] and player.mo.momz ~= 0)
+	or player.mo.state == S_PLAY_DEAD
+	or P_IsObjectInGoop(player.mo)
+	or P_PlayerInPain(player)
+	or player.playerstate == PST_DEAD
+	or player.powers[pw_carry]
+	or player.mo.exiting
+		player.platformerspinning = 0
+		player.platformabilityswap = 0
+		S_StopSoundByID(player.mo, sfx_marble)
+		player.platformfalling = 0
+	end
+
+	local flipoutspeed = 16*FRACUNIT
+	if player.powers[pw_shield] & SH_NOSTACK == SH_WHIRLWIND
+		flipoutspeed = 16*FRACUNIT+(FRACUNIT/2)
+	end
+	if player.mo.eflags & MFE_UNDERWATER
+		flipoutspeed = FixedMul($, FixedDiv(117, 200))
+	end
+	
+	if player.platformerspinning
+		if P_IsObjectOnGround(player.mo)
+			player.mo.state = S_PLAY_PLATDRILL
+			player.platformfalling = 1
+			player.pflags = $|PF_JUMPED
+			player.pflags = $|PF_JUMPSTASIS
+			player.pflags = $ & ~PF_SHIELDABILITY
+			if not S_SoundPlaying(player.mo, sfx_marble)
+			and P_IsObjectOnGround(player.mo) then
+				S_StartSound(player.mo, sfx_marble)
+			end
+			if not (player.cmd.buttons & BT_SPIN)
+			or player.powers[pw_shield] & SH_NOSTACK == SH_BUBBLEWRAP
+				player.mo.state = S_PLAY_JUMP
+				P_SetObjectMomZ(player.mo, flipoutspeed)
+				S_StopSoundByID(player.mo, sfx_marble)
+				S_StartSound(player.mo, sfx_bnce2)
+				player.pflags = $|PF_JUMPED
+				player.platformerspinning = 0
+				player.platformabilityswap = 1
+				player.platformfalling = 0
+				if player.powers[pw_shield] & SH_NOSTACK == SH_WHIRLWIND
+					S_StartSound(player.mo, sfx_wdjump)
+				elseif player.powers[pw_shield] & SH_NOSTACK == SH_WHIRLWIND
+					S_StartSound(player.mo, sfx_wdjump)
+				end
+			end
+		else
+			if player.powers[pw_shield] & SH_NOSTACK == SH_ELEMENTAL
+			or player.powers[pw_shield] & SH_NOSTACK == SH_BUBBLEWRAP
+				if P_CheckMomUp(player.mo, -45*FRACUNIT)
+					P_SetObjectMomZ(player.mo, -45*FRACUNIT)
+					S_StopSoundByID(player.mo, sfx_marble)
+				end
+			else
+				if P_CheckMomUp(player.mo, -30*FRACUNIT)
+					P_SetObjectMomZ(player.mo, -30*FRACUNIT)
+					S_StopSoundByID(player.mo, sfx_marble)
+				end
+			end
+			if player.platformfalling
+			and player.cmd.buttons & BT_SPIN
+			and player.powers[pw_shield] & SH_NOSTACK ~= SH_WHIRLWIND
+				if player.powers[pw_shield] & SH_NOSTACK == SH_ELEMENTAL
+				or player.powers[pw_shield] & SH_NOSTACK == SH_BUBBLEWRAP
+					P_SetObjectMomZ(player.mo, -(5*FRACUNIT/2), true)
+				else
+					P_SetObjectMomZ(player.mo, -(FRACUNIT/2), true)
+				end
+			end
+		end
+	end
+	
+	if not player.platformerspinning
+	and player.mo.state == S_PLAY_PLATDRILL
+		player.mo.state = S_PLAY_WALK
+	end
+	
+	if player.platformerfangheist
+		if player.platformerspinning
+		and not player.heistattacked
+		and player.cmd.buttons & BT_SPIN
+			player.heist.attack_time = G+1+(TICRATE+TICRATE/2) // G+1
+			player.heist.attack_cooldown = TICRATE+(TICRATE+TICRATE/2)
+			player.heistattackedcooldown = 5*TICRATE
+			player.heistattacked = 1
+		end
+		
+		if player.heistattackedcooldown > 0
+			if not player.platformerspinning
+			and not player.heist.attack_cooldown
+				player.heistattackedcooldown = $ - 1
+				if player.heistattackedcooldown == 0
+					S_StartSound(player.mo, sfx_s3k9c)
+				end
+			end
+		end
+		
+		if player.heistattackedcooldown <= 0
+			player.heistattacked = 0
+		end
+	end
+
+/*
+	if player.mo.state == S_PLAY_PLATDRILL
+	or player.platformerspinning
+	or P_PlayerShouldUseSpinHeight(player)
+		//player.mo.height = P_GetPlayerSpinHeight(player)
+		player.mo.height = 32*FRACUNIT
+	else
+		//player.mo.height = P_GetPlayerHeight(player)
+		player.mo.height = 48*FRACUNIT
+	end
+*/
+
+	if player.platformerspinning
+	or player.mo.state == S_PLAY_PLATDRILL
+		player.mo.friction = FRACUNIT
+		if player.pflags & PF_APPLYAUTOBRAKE
+			player.pflags = $ & ~PF_APPLYAUTOBRAKE
+		end
+	end
+end)
+
+/*
+addHook("PlayerHeight", function(player)
+	if player.mo.skin == "platformersonic"
+	and (player.platformerspinning or player.mo.state == S_PLAY_PLATDRILL or P_PlayerShouldUseSpinHeight(player))
+		return player.spinheight
+	end
+end)
+*/
+
+addHook("JumpSpinSpecial", function(player)
+	if not (player.mo and player.valid) return end
+	if player.mo.skin != "platformersonic" return end
+	
+	if (player.mo.state ~= S_PLAY_ROLL)
+	and player.pflags & PF_JUMPED
+		if player.platformpowerup
+			P_SetObjectMomZ(player.mo, -35*FRACUNIT)
+		else
+			P_SetObjectMomZ(player.mo, -20*FRACUNIT)
+		end
+		S_StartSound(player.mo, sfx_spin)
+		player.mo.state = S_PLAY_ROLL
+		player.platformfalling = 1
+		player.platformerspinning = 1
+		player.platformwallbounce = 0
+	end
+end)
+
+addHook("AbilitySpecial", function(player)
+	if not (player.mo and player.valid) return end
+	if player.pflags & PF_THOKKED return end
+	if player.mo.skin != "platformersonic" return end
+	local jumpspeed = 15*FRACUNIT
+	if player.platformpowerup
+		jumpspeed = 25*FRACUNIT
+	end
+	if player.mo.eflags & MFE_UNDERWATER
+		jumpspeed = FixedMul($, FixedDiv(117, 200))
+	end
+	if not (player.platformijumped or player.platformwallbounce)
+	and not player.platformabilityswap
+		local flameshieldboost = FixedMul(30*FRACUNIT - FixedSqrt(FixedDiv(player.speed, player.mo.scale)), player.mo.scale)
+		if player.powers[pw_shield] & SH_NOSTACK == SH_FLAMEAURA
+			player.pflags = $|PF_SHIELDABILITY|PF_THOKKED
+			P_InstThrust(player.mo, player.mo.angle, player.speed + flameshieldboost)
+			player.drawangle = player.mo.angle
+			player.pflags = $ & ~(PF_NOJUMPDAMAGE|PF_SPINNING)
+			player.mo.state = S_PLAY_ROLL
+			S_StartSound(player.mo, sfx_s3k43)
+		else
+			player.pflags = $ & ~(PF_NOJUMPDAMAGE)
+			if player.platformpowerup
+				P_SetObjectMomZ(player.mo, jumpspeed)
+				S_StartSound(player.mo, sfx_kc68)
+			else
+				P_SetObjectMomZ(player.mo, jumpspeed)
+			end
+			S_StartSound(player.mo, sfx_s1ae)
+			player.mo.state = S_PLAY_ROLL
+			if player.platformpowerup
+				player.platformijumped = $ + 1
+			end
+			if not player.platformpowerup
+				player.pflags = $|PF_THOKKED
+			end
+		end
+	else
+		S_StartSound(player.mo, sfx_zoom)
+		if player.platformpower
+			P_InstaThrust(player.mo, player.mo.angle, min((20*player.mo.scale)+player.speed), 56*player.mo.scale)
+		else
+			P_InstaThrust(player.mo, player.mo.angle, 56*player.mo.scale)
+		end
+		player.mo.state = S_PLAY_PLATDASH
+		player.platformwallbounce = 0
+		player.pflags = $|PF_THOKKED
+	end
+	
+	return true
+end)
+
+/*
+-- so we don't bounce on monitors
+addHook("MobjLineCollide", function(mo, line)
+	if not (mo and mo.valid and mo.player and mo.player.valid) return end
+	local player = mo.player
+	if not (line and line.valid) return end
+	
+	if not player.platformwallbounce
+	and PTR_GlideClimbTraverse(mo, line)
+		local real,ang = PTR_GlideClimbTraverse(mo,line)
+		if P_IsClimbingValid(player, ang)
+			P_DoWallBounce(player)
+		end
+	end
+	
+end, MT_PLAYER)
+*/
+
+addHook("MobjMoveBlocked", function(mo,mobj,line)
+	local angchoice = ANGLE_112h
+	if mo and mo.valid
+	and not (mobj and mobj.valid and mobj.flags & (MF_MONITOR|MF_ENEMY|MF_BOSS))
+	and mo.skin == "platformersonic"
+		if line and line.valid
+			if PTR_GlideClimbTraverse(mo,line,angchoice,ANGLE_135)
+			and mo.player and mo.player.valid
+				local real,ang = PTR_GlideClimbTraverse(mo,line,angchoice,ANGLE_135)
+				if (P_IsClimbingValid(mo.player,ang) or (mobj and mobj.valid))
+					if mobj and mobj.valid then ang = R_PointToAngle2(mo.x,mo.y,mobj.x,mobj.y) end
+					P_DoWallBounce(mo.player, ang)
+				end
+			end
+		elseif mobj and mobj.valid
+			local ang = R_PointToAngle2(mo.x,mo.y,mobj.x,mobj.y)
+			P_DoWallBounce(mo.player, ang)
+		end
+	end
+end,MT_PLAYER)
+
+addHook("ShieldSpecial", function(player)
+	if player.mo.skin != "platformersonic"
+		return 
+	end
+	if player.powers[pw_shield] & SH_NOSTACK == SH_WHIRLWIND
+	or player.powers[pw_shield] & SH_NOSTACK == SH_FLAMEAURA
+	or player.powers[pw_shield] & SH_NOSTACK == SH_ATTRACT
+	or player.powers[pw_shield] & SH_NOSTACK == SH_ELEMENTAL
+	or player.powers[pw_shield] & SH_NOSTACK == SH_BUBBLEWRAP
+		return true
+	end
+end)

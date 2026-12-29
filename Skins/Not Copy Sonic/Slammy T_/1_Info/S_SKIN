@@ -1,0 +1,16 @@
+name = picoslammyt
+flags = SF_SUPER
+realname = Slammy_T
+hudname = S.M.T
+startcolor = 96
+prefcolor = Grove
+supercolor = Silver
+ability = CA_NONE
+ability2 = CA2_SPINDASH
+actionspd = 60
+normalspeed = 36
+thrustfactor = 5
+accelstart = 96
+acceleration = 40
+contspeed = 17
+contangle = 3

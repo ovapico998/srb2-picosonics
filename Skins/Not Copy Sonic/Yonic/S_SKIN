@@ -1,0 +1,16 @@
+name = picoyonic
+realname = Yonic
+hudname = Yonic
+ability = CA_THOK
+normalspeed = 36
+thrustfactor = 5
+accelstart = 96
+acceleration = 40
+startcolor = 96
+prefcolor = Jonquil
+jumpfactor = 1
+actionspd = 60
+mindash = 25
+maxdash = 80
+contspeed = 17
+flags = SF_SUPER

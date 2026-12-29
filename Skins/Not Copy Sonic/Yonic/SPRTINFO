@@ -1,0 +1,54 @@
+//
+// picoyonic cause he kept breaking and I had to literally do this just for NiGHTS
+//
+
+Sprite2 NFLY
+{
+	Skin picoyonic
+	Frame A
+	{
+		XPivot 22
+		YPivot 47
+		RotAxis Z
+	}
+}
+
+Sprite2 NDRL
+{
+	Skin picoyonic
+	Frame A
+	{
+		XPivot 22
+		YPivot 47
+		RotAxis Z
+	}
+	Frame B
+	{
+		XPivot 22
+		YPivot 23
+		RotAxis Z
+	}
+	Frame C
+	{
+		XPivot 22
+		YPivot 27
+		RotAxis Z
+	}
+	Frame D
+	{
+		XPivot 22
+		YPivot 23
+		RotAxis Z
+	}
+}
+
+Sprite2 NPUL
+{
+	Skin picoyonic
+	Frame A
+	{
+		XPivot 22
+		YPivot 47
+		RotAxis Z
+	}
+}

@@ -1,0 +1,15 @@
+name = platformersonic
+realname = Platformer_Sonic
+hudname = Pl.Son
+ability = CA_NONE
+ability2 = CA2_NONE
+normalspeed = 24
+actionspd = 30
+thrustfactor = 5
+accelstart = 96
+acceleration = 40
+prefcolor = Jumpyhog
+supercolor = Red
+jumpfactor = 1.110
+runspeed = 40
+flags = SF_NOJUMPSPIN|SF_MARIODAMAGE

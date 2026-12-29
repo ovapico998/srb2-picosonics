@@ -1,0 +1,20 @@
+name = picojohnic
+realname = John_Sonic
+hudname = JOHN
+flags = SF_SUPER|SF_RUNONWATER
+ability = CA_NONE
+prefcolor = Jade
+supercolor = Gold
+
+actionspd = 60
+normalspeed = 36
+thrustfactor = 5
+accelstart = 96
+acceleration = 40
+
+contspeed = 17
+contangle = 3
+
+revitem = MT_THOK
+spinitem = MT_THOK
+thokitem = MT_THOK

@@ -1,0 +1,110 @@
+// all freeslots moved to freeslot script
+// freeslot("sfx_drpdsh", "S_PLAY_LILDROPDASH", "SPR2_LRPD")
+sfxinfo[sfx_drpdsh].caption = "Drop Dash"
+
+local dropskin = "lilsonic"
+local dropbutt = BT_JUMP
+
+addHook("PlayerThink", function(player)
+	if player.dropcharging == nil
+		player.dropcharging = false
+	end
+end)
+
+
+states[S_PLAY_LILDROPDASH] = {
+	sprite = SPR_PLAY,
+	frame = SPR2_LRPD,
+	tics = 1,
+	nextstate = S_PLAY_LILDROPDASH
+}
+
+
+addHook("AbilitySpecial", function(player)
+	if (player.mo.skin == dropskin)
+	and (player.mo.state == S_PLAY_JUMP)
+	and player.playerstate != PST_DEAD
+	//and not (player.powers[pw_shield])
+	and not (player.playerstate == PST_DEAD)
+		player.dropcharging = true
+		S_StartSound(player.mo, sfx_drpdsh)
+		player.mo.state = S_PLAY_LILDROPDASH
+		player.panim = PA_JUMP
+		return true
+	end	
+end)
+
+
+/*
+addHook("ShieldSpecial", function(player)
+	if (player.mo.skin == dropskin)
+	and player.playerstate != PST_DEAD
+	//and (player.powers[pw_shield] & (SH_PITY|SH_FORCE|SH_WHIRLWIND|SH_ATTRACT|SH_THUNDERCOIN|SH_BUBBLEWRAP|SH_FLAMEAURA|SH_ELEMENTAL|SH_ARMAGEDDON))
+	and (player.cmd.buttons & dropbutt)
+	and not (player.playerstate == PST_DEAD)
+		player.dropcharging = true
+		S_StartSound(player.mo, sfx_drpdsh)
+		player.mo.state = S_PLAY_LILDROPDASH
+	end	
+end)
+*/ -- no need because we my friends are jump button warriors...
+
+addHook("PlayerThink", function(player)
+	if not (player.mo and player.mo.valid) return end
+	if not (player.mo.skin == dropskin) return end
+	if player.dropcharging and not (player.cmd.buttons & dropbutt)
+	and player.playerstate != PST_DEAD
+		player.dropcharging = false
+		if player.mo.state == S_PLAY_LILDROPDASH
+			player.mo.state = S_PLAY_JUMP
+		end
+	end	
+end)
+
+
+addHook("PlayerThink", function(player)
+	if not (player.mo and player.mo.valid) return end
+	if (player.mo.skin == dropskin)
+		if player.dropcharging
+			and (P_IsObjectOnGround(player.mo) or (player.mo.eflags & MFE_JUSTHITFLOOR))
+			and not P_CheckDeathPitCollide(player.mo, true)
+			and player.playerstate == PST_LIVE
+				S_StartSound(player.mo, sfx_zoom)
+				player.mo.state = S_PLAY_ROLL
+				player.dropcharging = false
+				player.pflags = $|PF_SPINNING
+				P_InstaThrust(player.mo, player.mo.angle, max(18*player.mo.scale, (18*player.mo.scale)+player.speed))
+				for i = 0, 6
+				local mdust = P_SpawnMobj(player.mo.x, player.mo.y, player.mo.z, MT_DUST)
+				if mdust and mdust.valid
+				mdust.scale = player.mo.scale
+				P_InstaThrust(mdust, i*7*ANG30, -5*FRACUNIT)
+			end
+		end
+    end
+end	
+end)
+
+addHook("PlayerThink", function(p)
+	if not (p.mo and p.mo.valid) return end
+	if (p.mo.skin == dropskin)
+	and p.playerstate != PST_DEAD
+		if p.dropcharging
+		and (p.powers[pw_justsprung] or p.mo.eflags & MFE_SPRUNG)
+		or p.dropcharging
+		and P_PlayerInPain(p)
+		or p.dropcharging
+		and (p.playerstate == PST_DEAD or P_CheckDeathPitCollide(p.mo, true))
+			p.dropcharging = false
+		end	
+	end
+end)
+
+addHook("PlayerThink", function(p)
+	if not (p.mo and p.mo.valid) return end
+	if (p.mo.skin == dropskin)
+	and p.playerstate != PST_DEAD
+	and (p.pflags & PF_JUMPED)
+		p.pflags = $ & ~PF_SPINNING
+	end
+end)

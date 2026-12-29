@@ -1,0 +1,224 @@
+Character
+SkinName = bouncesonic
+DisplayName = Bouncy#Sonic
+PlayerText = ^2Bouncy Sonic^0 bounces above everything, except for tight gaps!
+
+^2Ability:^0 Two Speed Thoks
+Now you can do two thoks!
+
+^2Ability:^0 Bounce
+You automatically bounce in the air. Press Spin mid-air to do a groundpound, which can send you higher!
+
+^2Tip:^0 Use Custom 1 to stop bouncing.
+#
+
+Character
+SkinName = metsonsonic
+DisplayName = UnMetal#Sonic
+TagTextColor = SKINCOLOR_COBALT
+TagOutlineColor = SKINCOLOR_PERIDOT
+PlayerText = ^6UnMetal Sonic^0 can keep up with Metal Sonic, but, as an organic being, has a few troubles of his own.
+
+^6Ability:^0 Hover
+Double jump to hover midair. Don't ask how he does this.
+
+^6Ability:^0 Boost Mode
+Keep moving at high speeds to increase his stats, letting him sprint on water and destroy walls.
+#
+
+Character
+SkinName = vvvsonic
+DisplayName = Viridian#Sonic
+TagTextColor = SKINCOLOR_COBALT
+TagOutlineColor = SKINCOLOR_PERIDOT
+PlayerText = ^4Viridian Sonic^0 can't jump, but flips gravity instead! Not fun at all.
+
+^4Tip:^0 Avoid enemies, as you don't go into a ball when flipping gravity!
+#
+
+Character
+SkinName = lilsonic
+DisplayName = Lil#Sonic
+TagTextColor = SKINCOLOR_WHITE
+TagOutlineColor = SKINCOLOR_CLOUDY
+PlayerText = ^0Lil Sonic^0 is really, really small! So, he can't get past most obstacles on his own.
+
+^0Ability:^0 Super Jump
+Hold down Custom 1 to charge a Super Jump, which will send you really high!
+
+^0Tip:^0 Be sure to cancel out of your Super Jumps with spin!
+#
+
+Character
+SkinName = tailssonic
+DisplayName = Tails#Sonic
+TagTextColor = SKINCOLOR_ORANGE
+TagOutlineColor = SKINCOLOR_YELLOW
+OppositeColor = SKINCOLOR_RUST
+PlayerText = ^7Tails Sonic^0 is an experimental beast of terror, flying around with pure evil in his eyes.
+
+^7Ability:^0 Fly
+Using his two tails, ^7Tails Sonic^0 can fly! He does tire out, but uses his arms to keep midair longer.
+
+^7Ability:^0 Pound-Thok-Fly
+Hold Custom 1 and press Jump midair to groundpound, thok, and then fly!
+
+^7Tip:^0 It's too late.
+#
+
+Character
+SkinName = bombsonic
+DisplayName = Bomb Sonic
+TagOutlineColor = SKINCOLOR_YELLOW
+TagTextColor = SKINCOLOR_PICOEXPLOSIVE
+OppositeColor = SKINCOLOR_LAVENDER
+PlayerText = ^9Bomb Sonic^0 explodes into the scene!
+
+^9Ability:^0 Bomb
+Use your bombs to maneuver better and to explode enemies and walls!
+
+^9Tip:^0 The fire bombs make can hurt you!
+#
+
+Character
+SkinName = picoronic
+DisplayName = Ronic
+TagTextColor = SKINCOLOR_PEPPER
+TagOutlineColor = SKINCOLOR_GREEN
+OppositeColor = SKINCOLOR_GREEN
+PlayerText = ^5Ronic^0.
+
+^5Ability:^0 Temporary Fire Resistance
+Ronic can temporarily run on top of lava and fire hazards. Only for 1.5 seconds.
+
+^5Ability:^0 Momentum Fling
+Ronic can also fling himself forward, maintaining momentum with it.
+#
+
+Character
+SkinName = platformersonic
+DisplayName = Plat.#Sonic
+TagTextColor = SKINCOLOR_VOLCANIC
+TagOutlineColor = SKINCOLOR_COBALT
+OppositeColor = SKINCOLOR_GARNET
+PlayerText = ^2I^0 made ^5Sonic^0 like a ^FTraditional^0 ^5Platformer.^0 ^6This^0 ^4is^0 ^3good^0 ^8news.^0
+
+^9Ability:^0 Platformer Ability
+Press the ^2B Button^0 to Jump on the PlatForms. Why is it ^2B^0?
+
+^ETip:^0
+^FPlatformer Sonic. Platformer Sonic. Platformer Sonic.^0
+#
+
+Character
+SkinName = standingsonic
+DisplayName = Him
+TagTextColor = SKINCOLOR_BLACK
+TagOutlineColor = SKINCOLOR_CRIMSON
+OppositeColor = SKINCOLOR_SANGRIA
+PlayerText = ^5He^0 is back from the depths. ^5He^0 swears vengeance on Dr. Robotnik.
+
+^5Ability:^0 Partial Invulnerability
+Since ^5he^0 has rosen from the grave, ^5he^0 doesn't die easy	. Pain is still felt in ^5his^0 empty soul, however.
+
+^5Tip:^0
+Rip and tear. Bring ^5his^0 will into being.
+#
+
+Character
+SkinName = knuxsonic
+DisplayName = Knux#Sonic
+PlayerText = ^5Knuckles Sonic^0 was the last of his kind... Wait, no he wasn't!
+
+^5Ability:^0 Dirt Dig
+Press Spin while midair to dive into the ground. You are almost completely invulnerable while in this state.
+
+^5Tip:^0 Press jump while climbing to jump off and point the camera away from the wall. Press spin instead to jump without changing the camera.
+#
+
+Character
+SkinName = picoslammyt
+DisplayName = Slammy#T
+TagTextColor = SKINCOLOR_MOSS
+TagOutlineColor = SKINCOLOR_PICOGREENGROVE
+OppositeColor = SKINCOLOR_VOLCANIC
+PlayerText = ^BSlammy T.^0 falls into battle against Dr. Robotnik!
+
+^BAbility:^0 Ground Slam
+As his name suggests, Slammy T. can slam into the ground... and bounce! Press the jump button midair to dash.
+
+^BTip:^0 When dashing after a slam, you can easily fly off of cliffs. Be careful!
+#
+
+Character
+SkinName = picodssonic
+DisplayName = DaStupid#Sonic
+TagTextColor = SKINCOLOR_AQUA
+TagOutlineColor = SKINCOLOR_YELLOW
+OppositeColor = SKINCOLOR_PICODASTUPIDCOLOR
+PlayerText = ^ADaStupidSonic^0 logs off the game to hunt down Dr. Eggman for stealing a donut!
+
+^AAbility:^0 Speed Thok
+Double jump to move forward a huge boost of speed. Instantly!
+
+^ATip:^0 Holding the jump button allows you to do a Jump-Thok!
+#
+
+Character
+SkinName = goofysonic
+DisplayName = Goofy#Sonic
+TagTextColor = SKINCOLOR_BLUE
+TagOutlineColor = SKINCOLOR_ORANGE
+OppositeColor = SKINCOLOR_CYAN
+PlayerText = ^4Goofy Sonic^0 is quite similar in stature to Sonic, but he weilds an ability unknown to most... Silliness.
+
+^4Ability:^0 Cartoon Logic
+Although he behaves similar to Sonic, some acts of nonsense may occur when playing!
+
+^4Tip:^0 Be sure to move into some bosses really quickly for a surprise!
+#
+
+Character
+SkinName = picoyonic
+DisplayName = Yonic
+TagTextColor = SKINCOLOR_GOLDENROD
+TagOutlineColor = SKINCOLOR_RUST
+OppositeColor = SKINCOLOR_SANDY
+PlayerText = ^2Yonic^0 has mastered the art of the ^2Bounce^0.
+
+^2Ability:^0 Togglable Bouncing
+Bouncy Sonic may be good at bouncing, but Yonic has mastered the art of switching it. Unfortunately, he cannot bounce as high by default. Press ^2Custom 2^0 to switch it on and off!
+
+^2Tip:^0
+Your jump ability changes depending on if you are in Bounce Mode or not! Try them both out!
+#
+
+Character
+SkinName = picojohnic
+DisplayName = John#Sonic
+TagTextColor = SKINCOLOR_JADE
+TagOutlineColor = SKINCOLOR_FOREST
+OppositeColor = SKINCOLOR_CRIMSON
+PlayerText = ^3John Sonic^0 fights against Dr. Robotnik's imprisonment of his brother, ^5J^7o^2h^3n^8s^4o^1n^0!
+
+^3Ability:^0 Charged Slipup
+Hold the jump button to charge a... trip. Allows a groundpound with the spin button.
+^3Ability:^0 Air Spindash
+Custom 1 allows a spindash in the air. Behaves similar to the norm.
+
+^3Tip:^0 You can taunt with Custom 2!
+#
+
+Character
+SkinName = copysonic
+DisplayName = User
+TagTextColor = SKINCOLOR_MOONSTONE
+TagOutlineColor = SKINCOLOR_JET
+OppositeColor = SKINCOLOR_CLOUDY
+PlayerText = There is a ^6Hedgehog^0 here. ^6Forgotten^0. Can you ^4color him in^0?
+
+^6Ability:^0 Speed Thok
+Double jump to zoom forward with a huge burst of speed.
+
+^6Tip:^0 You may forget him. And he will too. But he will always remember your kindness.
+#
