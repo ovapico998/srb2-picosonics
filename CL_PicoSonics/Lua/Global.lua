@@ -165,6 +165,7 @@ hud.add(function(v, player)
 end)
 */
 
+/*
 hud.add(function(v, player)
 	if (player.mo)
 		if player.mo.skin == "copysonic"
@@ -187,6 +188,7 @@ hud.add(function(v, player)
 		end
 	end
 end)
+*/
 
 addHook("PlayerSpawn", function(player)
 	if not (player.mo and player.mo.valid) return end
